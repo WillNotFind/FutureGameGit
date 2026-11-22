@@ -52,6 +52,18 @@
   .hud-label { font-size: 11px; letter-spacing: 2px; color: #888; text-transform: uppercase; margin-bottom: 4px; }
   .hud-value { font-size: 28px; font-weight: 700; line-height: 1; }
   .hud-value.small { font-size: 20px; }
+  /* 背包 */
+  #backpack { top: 142px; left: 24px; width: 224px; }
+  #bp-items { display: flex; gap: 6px; margin-top: 6px; pointer-events: auto; }
+  .bp-item {
+    flex: 1; height: 46px; border-radius: 6px; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.16); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; position: relative; cursor: pointer;
+  }
+  .bp-item.empty { opacity: 0.38; }
+  .bp-key { position: absolute; top: 2px; right: 4px; font-size: 9px; color: #ffcc33; font-weight: 700; }
+  .bp-name { font-size: 9px; color: #9a9aa8; margin-top: 3px; }
+  .bp-count { font-size: 15px; font-weight: 700; line-height: 1; }
   #health-bar-wrap { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; margin-top: 8px; overflow: hidden; }
   #health-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #ff3b3b, #ff8c3b); transition: width 0.2s; }
   #shield-bar-wrap { width: 100%; height: 5px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-top: 4px; overflow: hidden; display: none; }
@@ -61,7 +73,7 @@
     box-shadow: inset 0 0 120px rgba(255,0,0,0); transition: box-shadow 0.3s;
   }
   /* Buff 指示器 */
-  #buffs { position: fixed; top: 80px; left: 24px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
+  #buffs { position: fixed; top: 142px; left: 258px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
   .buff-tag {
     background: rgba(10,10,20,0.6); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;
     padding: 4px 12px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px;
@@ -113,6 +125,45 @@
   }
   .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,59,59,0.6); }
   .btn-start:active { transform: translateY(0); }
+
+  /* ===== 积分商店 ===== */
+  #shop-screen {
+    position: fixed; inset: 0; z-index: 19; display: none; align-items: center; justify-content: center;
+    background: rgba(5,6,12,0.86); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  }
+  #shop-panel {
+    width: min(780px, 94vw); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+    background: #12141f; border: 1px solid rgba(255,255,255,0.16); border-radius: 14px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  }
+  #shop-body {
+    padding: 24px 28px 6px; overflow-y: auto; min-height: 0;
+    scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.22) transparent;
+  }
+  #shop-body::-webkit-scrollbar { width: 8px; }
+  #shop-body::-webkit-scrollbar-track { background: transparent; }
+  #shop-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 4px; }
+  #shop-title { font-size: 28px; font-weight: 800; letter-spacing: 3px; color: #ff8a3d; }
+  #shop-sub { font-size: 12px; color: #8a8fa3; margin-top: 6px; }
+  #shop-points { margin-top: 10px; font-size: 14px; color: #ffcc33; font-weight: 700; }
+  .shop-section { margin: 18px 0 8px; font-size: 11px; letter-spacing: 2px; color: #888; }
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .shop-card {
+    text-align: left; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 8px; padding: 10px 12px; color: #e8e8e8; cursor: pointer; font-family: inherit;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .shop-card:hover { border-color: #ff6b35; transform: translateY(-1px); }
+  .shop-card.owned { opacity: 0.74; cursor: pointer; border-color: rgba(255,204,51,0.35); }
+  .shop-card .sc-name { font-size: 14px; font-weight: 700; }
+  .shop-card .sc-desc { font-size: 11px; color: #8a8fa3; margin-top: 4px; min-height: 28px; line-height: 1.4; }
+  .shop-card .sc-price { margin-top: 6px; font-size: 12px; color: #ffcc33; font-weight: 700; }
+  #shop-msg { min-height: 20px; text-align: center; color: #9fe8ff; font-size: 13px; margin-top: 10px; }
+  #btn-shop-close {
+    display: block; margin: 8px auto 16px; padding: 10px 40px; font-size: 14px; font-weight: 700;
+    letter-spacing: 2px; color: #fff; background: linear-gradient(135deg, #ff6b35, #ff3b3b);
+    border: none; border-radius: 8px; cursor: pointer; font-family: inherit; flex-shrink: 0;
+  }
   .controls-info { margin-top: 36px; display: grid; grid-template-columns: auto auto; gap: 8px 24px; font-size: 13px; color: #999; }
   .controls-info .key { display: inline-block; min-width: 28px; padding: 2px 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; text-align: center; font-weight: 600; color: #ddd; margin-right: 8px; }
   #game-over { display: none; }
@@ -195,6 +246,58 @@
   .tbtn.small { width: 54px; height: 54px; font-size: 11px; }
   .tbtn:active { background: rgba(255,255,255,0.3); }
 
+  /* ===== 波次倒计时 ===== */
+  .hud-sub { font-size: 11px; color: #9fe8ff; letter-spacing: 1px; margin-top: 5px; }
+  #wave-skip {
+    display: none; margin-top: 6px; padding: 3px 10px; font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; color: #ffcc33; background: rgba(255,204,51,0.12);
+    border: 1px solid rgba(255,204,51,0.45); border-radius: 5px; cursor: pointer;
+    pointer-events: auto; font-family: inherit;
+  }
+  #wave-skip:hover { background: rgba(255,204,51,0.26); }
+
+  /* ===== 商店建筑交互提示 ===== */
+  #shop-prompt {
+    position: fixed; left: 50%; bottom: 174px; transform: translateX(-50%);
+    z-index: 15; display: none; padding: 9px 22px; font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; color: #ffe6a3; background: rgba(12,14,24,0.82);
+    border: 1px solid rgba(255,204,51,0.7); border-radius: 8px;
+    box-shadow: 0 0 24px rgba(255,204,51,0.22); cursor: pointer; pointer-events: auto;
+    font-family: inherit;
+  }
+  #shop-prompt:hover { background: rgba(255,204,51,0.2); }
+  body.building #shop-prompt { bottom: 246px; }
+
+  /* ===== 建造系统 ===== */
+  #build-hud {
+    position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%);
+    z-index: 14; display: none; flex-direction: column; align-items: center; gap: 7px;
+    padding: 10px 14px; background: rgba(8,11,20,0.82); border: 1px solid rgba(80,220,255,0.4);
+    border-radius: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.55); pointer-events: auto;
+  }
+  #build-head { display: flex; align-items: center; gap: 12px; font-size: 11px; color: #9fe8ff; letter-spacing: 1px; }
+  #build-head b { color: #5fe1ff; font-size: 12px; letter-spacing: 2px; }
+  #build-cards { display: flex; gap: 8px; }
+  .build-card {
+    width: 132px; text-align: left; padding: 7px 9px; color: #dfe9f5; cursor: pointer;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 7px; font-family: inherit; transition: border-color 0.15s, background 0.15s;
+  }
+  .build-card:hover { border-color: #5fe1ff; }
+  .build-card.selected { border-color: #5fe1ff; background: rgba(80,220,255,0.16); box-shadow: inset 0 0 16px rgba(80,220,255,0.14); }
+  .build-card.disabled { opacity: 0.45; }
+  .build-card .bc-name { font-size: 12px; font-weight: 700; }
+  .build-card .bc-meta { margin-top: 3px; display: flex; justify-content: space-between; font-size: 10px; color: #8ea0b8; }
+  .build-card .bc-cost { color: #ffcc33; font-weight: 700; }
+  #build-actions { display: flex; gap: 8px; }
+  #btn-build-place, #btn-build-exit {
+    padding: 7px 18px; font-size: 11px; font-weight: 700; letter-spacing: 1px; border-radius: 6px;
+    cursor: pointer; font-family: inherit;
+  }
+  #btn-build-place { color: #06222a; background: linear-gradient(135deg, #7ff2ff, #33c9ff); border: none; }
+  #btn-build-place:disabled { opacity: 0.4; cursor: not-allowed; }
+  #btn-build-exit { color: #9fe8ff; background: rgba(80,220,255,0.1); border: 1px solid rgba(80,220,255,0.4); }
+
   /* ===== 屏宽自适应 ===== */
   @media (max-width: 820px), (max-height: 520px) {
     .overlay h1 { font-size: 40px; letter-spacing: 4px; }
@@ -210,6 +313,14 @@
     #hud-wave { top: max(10px, env(safe-area-inset-top)); }
     #minimap-wrap { top: max(10px, env(safe-area-inset-top)); right: 44px; transform: scale(0.68); transform-origin: top right; }
     #weapon-slots { display: none; }
+    #wave-skip { font-size: 9px; padding: 2px 7px; }
+    #shop-prompt { bottom: 196px; font-size: 11px; padding: 7px 14px; }
+    body.building #shop-prompt { bottom: 336px; }
+    #build-hud { bottom: 196px; max-width: 94vw; padding: 7px 9px; }
+    #build-head { font-size: 10px; gap: 7px; }
+    .build-card { width: 104px; padding: 5px 7px; }
+    .build-card .bc-name { font-size: 11px; }
+    #build-actions button { padding: 6px 12px; font-size: 10px; }
     #weapon-view { width: 200px; height: 150px; right: 8px; }
     #reload-indicator { bottom: 150px; right: 16px; font-size: 11px; }
     #pickup-toast { font-size: 14px; padding: 8px 16px; }
@@ -221,6 +332,13 @@
     #hud-wave { left: auto; right: 10px; top: 10px; transform: scale(0.78); transform-origin: top right; }
     #hud-ammo { top: 64px; right: 10px; bottom: auto; transform: scale(0.78); transform-origin: top right; }
     #hud-score { transform: scale(0.72); }
+    #wave-skip { font-size: 9px; padding: 1px 6px; margin-top: 3px; }
+    #build-hud { bottom: 218px; width: 96vw; }
+    #build-cards { gap: 5px; width: 100%; }
+    .build-card { flex: 1; width: auto; min-width: 0; }
+    .build-card .bc-meta { font-size: 9px; }
+    #shop-prompt { bottom: 224px; }
+    body.building #shop-prompt { bottom: 352px; }
     #hud-ammo { transform: scale(0.8); }
     #hud-health { transform: scale(0.8); }
     #weapon-view { width: 168px; height: 126px; right: -14px; bottom: -34px; opacity: 0.92; }
@@ -277,8 +395,20 @@
   <div class="hud-panel" id="hud-wave">
     <div class="hud-label" data-i18n="wave">波次</div>
     <div class="hud-value small" id="wave-text">1</div>
+    <div class="hud-sub" id="wave-timer"></div>
+    <button id="wave-skip" type="button" data-i18n="waveSkip">快进 [N]</button>
   </div>
   <div id="buffs"></div>
+  <div class="hud-panel" id="backpack">
+    <div class="hud-label" data-i18n="backpack">背包</div>
+    <div id="bp-items">
+      <div class="bp-item" data-item="health"><span class="bp-key">H</span><span class="bp-name" data-i18n="bpHealth">医疗</span><span class="bp-count" id="bp-health">0</span></div>
+      <div class="bp-item" data-item="shield"><span class="bp-key">J</span><span class="bp-name" data-i18n="bpShield">护盾</span><span class="bp-count" id="bp-shield">0</span></div>
+      <div class="bp-item" data-item="speed"><span class="bp-key">K</span><span class="bp-name" data-i18n="bpSpeed">加速</span><span class="bp-count" id="bp-speed">0</span></div>
+      <div class="bp-item" data-item="ammo"><span class="bp-key">L</span><span class="bp-name" data-i18n="bpAmmo">弹药</span><span class="bp-count" id="bp-ammo">0</span></div>
+      <div class="bp-item" data-item="grenade"><span class="bp-key">G</span><span class="bp-name" data-i18n="bpGrenade">手雷</span><span class="bp-count" id="bp-grenade">0</span></div>
+    </div>
+  </div>
   <div id="weapon-slots">
     <div class="weapon-slot active" data-w="rifle"><span class="key">1</span><span class="wname" data-i18n="wRifleShort">步枪</span><span class="cost">30</span></div>
     <div class="weapon-slot" data-w="pistol"><span class="key">2</span><span class="wname" data-i18n="wPistolShort">手枪</span><span class="cost"></span></div>
@@ -309,11 +439,56 @@
   <div id="touch-buttons">
     <button class="tbtn small" id="btn-ally" type="button" data-i18n="allyShort">队友</button>
     <button class="tbtn small" id="btn-view" type="button" data-i18n="viewShort">视角</button>
+    <button class="tbtn small" id="btn-shop" type="button" data-i18n="shop">商店</button>
+    <button class="tbtn small" id="btn-build" type="button" data-i18n="buildShort">建造</button>
     <button class="tbtn small" id="btn-grenade" type="button" data-i18n="grenadeShort">雷</button>
     <button class="tbtn small" id="btn-switch" type="button" data-i18n="switchWeapon">换枪</button>
     <button class="tbtn small" id="btn-reload" type="button" data-i18n="reload">换弹</button>
     <button class="tbtn small" id="btn-jump" type="button" data-i18n="jump">跳</button>
     <button class="tbtn fire" id="btn-fire" type="button" data-i18n="fire">开火</button>
+  </div>
+</div>
+
+<!-- 商店建筑交互提示 -->
+<button id="shop-prompt" type="button"></button>
+
+<!-- 建造模式 HUD -->
+<div id="build-hud">
+  <div id="build-head"><b data-i18n="buildMode">建造模式</b><span id="build-tip" data-i18n="buildTip">左键放置 · R 旋转 · C 退出</span></div>
+  <div id="build-cards">
+    <button class="build-card" data-build="barricade" type="button">
+      <div class="bc-name" data-i18n="buildBarricade">路障</div>
+      <div class="bc-meta"><span data-i18n="buildCover">低掩体</span><span class="bc-cost">20</span></div>
+    </button>
+    <button class="build-card" data-build="wall" type="button">
+      <div class="bc-name" data-i18n="buildWall">高墙</div>
+      <div class="bc-meta"><span data-i18n="buildBlocks">挡视线</span><span class="bc-cost">35</span></div>
+    </button>
+    <button class="build-card" data-build="turret" type="button">
+      <div class="bc-name" data-i18n="buildTurret">哨戒炮</div>
+      <div class="bc-meta"><span data-i18n="buildAuto">自动开火</span><span class="bc-cost">50</span></div>
+    </button>
+  </div>
+  <div id="build-actions">
+    <button id="btn-build-place" type="button" data-i18n="buildPlace">放置 [左键]</button>
+    <button id="btn-build-exit" type="button" data-i18n="buildExit">退出 [C]</button>
+  </div>
+</div>
+
+<!-- 积分商店 -->
+<div id="shop-screen">
+  <div id="shop-panel">
+    <div id="shop-body">
+      <h2 id="shop-title" data-i18n="shopTitle">积分商店</h2>
+      <div id="shop-sub" data-i18n="shopSub">用击杀积分购买武器和补给</div>
+      <div id="shop-points"></div>
+      <div class="shop-section" data-i18n="shopWeapons">武器</div>
+      <div class="shop-grid" id="shop-weapons"></div>
+      <div class="shop-section" data-i18n="shopSupplies">道具</div>
+      <div class="shop-grid" id="shop-supplies"></div>
+      <div id="shop-msg"></div>
+    </div>
+    <button id="btn-shop-close" type="button" data-i18n="closeShop">关闭 [B]</button>
   </div>
 </div>
 
@@ -331,7 +506,12 @@
     <div><span class="key">G</span><span data-i18n="cGrenade">手雷（长按看轨迹）</span></div>
     <div><span class="key">F</span><span data-i18n="cAlly">呼叫队友（10 积分）</span></div>
     <div><span class="key">V</span><span data-i18n="cView">切换视角</span></div>
-    <div><span class="key">1-8</span><span data-i18n="cSwitch">切换 / 购买武器</span></div>
+    <div><span class="key">E</span><span data-i18n="cShop">商店（东侧补给站）</span></div>
+    <div><span class="key">C</span><span data-i18n="cBuild">建造模式（左键放置 / R 旋转）</span></div>
+    <div><span class="key">N</span><span data-i18n="cSkipWave">快进下一波</span></div>
+    <div><span class="key">B</span><span data-i18n="cShopClose">关闭商店</span></div>
+    <div><span class="key">H J K L</span><span data-i18n="cUse">使用背包道具</span></div>
+    <div><span class="key">1-8</span><span data-i18n="cSwitch">切换武器（商店购买）</span></div>
     <div><span class="key" data-i18n="cSpaceKey">空格</span><span data-i18n="cJump">跳跃</span></div>
     <div><span class="key">Shift</span><span data-i18n="cSprint">冲刺</span></div>
     <div><span class="key" data-i18n="cWheelKey">滚轮</span><span data-i18n="cSwitch">切换武器</span></div>
@@ -369,7 +549,7 @@ const I18N = {
     kills: '击杀', wave: '波次', reachedWave: '到达波次', accuracy: '命中率',
     reloading: '换弹中...',
     cMove: '移动', cLook: '视角', cFire: '射击', cAds: '瞄准', cReload: '换弹',
-    cGrenade: '手雷（长按看轨迹）', cAlly: '呼叫队友（10 积分）', cSwitch: '切换 / 购买武器', cJump: '跳跃', cSprint: '冲刺',
+    cGrenade: '手雷（长按看轨迹）', cAlly: '呼叫队友（10 积分）', cSwitch: '切换武器（商店购买）', cJump: '跳跃', cSprint: '冲刺',
     cMouseKey: '鼠标', cLmb: '左键', cRmb: '右键', cSpaceKey: '空格', cWheelKey: '滚轮',
     touchHint1: '左摇杆移动 · 右半屏拖动视角',
     touchHint2: '点「开火」射击 · 弹药靠拾取补充',
@@ -388,8 +568,33 @@ const I18N = {
     bought: '已购买 {w}', needPoints: '积分不足 · 需要 {n} 积分',
     allySummoned: '队友加入 · -10 积分', allyNoPoints: '积分不足 · 队友需要 10 积分', allyMax: '队友已满（最多 3 名）',
     cView: '切换视角', viewShort: '视角', viewThird: '第三人称视角', viewFirst: '第一人称视角', allyDown: '队友阵亡',
+    cShop: '商店（东侧补给站）', cShopClose: '关闭商店', cBuild: '建造模式（左键放置 / R 旋转）', cSkipWave: '快进下一波',
+    cUse: '使用背包道具',
+    backpack: '背包', bpHealth: '医疗', bpShield: '护盾', bpSpeed: '加速', bpAmmo: '弹药', bpGrenade: '手雷',
+    toBackpack: '已放入背包', useItem: '已使用 {item}', noItem: '背包里没有 {item}', hpFull: '生命值已满', shieldFull: '护盾已满',
+    chooseGun: '先切换到手枪或步枪', ammoUsed: '弹药 +{n}',
+    shop: '商店', shopTitle: '积分商店', shopSub: '用击杀积分购买武器和补给', shopWeapons: '武器', shopSupplies: '道具',
+    shopPoints: '当前积分 {n}', buy: '购买 {n}', owned: '已拥有', ownedEquip: '已拥有 · 点击装备', closeShop: '关闭 [B]', purchased: '已购买 {item}', notEnough: '积分不足',
+    shopWeaponDesc: '购买后永久拥有', shopSupplyDesc: '购买后放入背包', shopAmmoDesc: '购买后放入背包，对当前武器使用', needShop: '需要先到商店购买',
+    pAmmoBox: '通用弹药箱',
     buffSpeed: '加速', buffShield: '护盾',
     waveIncoming: '第 {n} 波来袭',
+    waveActive: '清剿中 · 剩余 {n}',
+    nextWaveIn: '下一波 {time} 后到达 · 按 N 快进',
+    nextWaveShort: '下一波 {time}',
+    waveCleared: '第 {n} 波已清空',
+    waveNotCleared: '当前波次还没清空',
+    waveSkip: '快进 [N]',
+    shopPrompt: 'E / 点击 · 进入补给站',
+    shopAway: '补给站在东侧，靠近建筑才能进入',
+    shopName: '东侧补给站',
+    buildShort: '建造', buildMode: '建造模式', buildTip: '左键放置 · R 旋转 · C 退出',
+    buildPlace: '放置 [左键]', buildExit: '退出 [C]', buildCover: '低掩体', buildBlocks: '挡视线', buildAuto: '自动开火',
+    buildExited: '已退出建造模式',
+    buildBarricade: '路障', buildWall: '高墙', buildTurret: '哨戒炮',
+    buildPlaced: '已建造 {name} · -{n} 积分', buildNoPoints: '积分不足 · {name} 需要 {n} 积分',
+    buildBlocked: '这里放不下 · 换个位置', buildOutside: '建造点超出可用范围',
+    buildDestroyed: '{name} 被摧毁', structureRepaired: '结构已修复',
   },
   en: {
     title: 'ARENA FPS', tagline: 'ARENA · FIRST PERSON SHOOTER',
@@ -398,7 +603,7 @@ const I18N = {
     kills: 'KILLS', wave: 'WAVE', reachedWave: 'WAVE REACHED', accuracy: 'ACCURACY',
     reloading: 'RELOADING...',
     cMove: 'Move', cLook: 'Aim', cFire: 'Fire', cAds: 'ADS', cReload: 'Reload',
-    cGrenade: 'Grenade (hold to preview)', cAlly: 'Call teammate (10 pts)', cSwitch: 'Switch / buy weapon', cJump: 'Jump', cSprint: 'Sprint',
+    cGrenade: 'Grenade (hold to preview)', cAlly: 'Call teammate (10 pts)', cSwitch: 'Switch weapon (buy in shop)', cJump: 'Jump', cSprint: 'Sprint',
     cMouseKey: 'Mouse', cLmb: 'LMB', cRmb: 'RMB', cSpaceKey: 'Space', cWheelKey: 'Wheel',
     touchHint1: 'Left stick moves · drag right half to look',
     touchHint2: 'Tap FIRE to shoot · ammo only from pickups',
@@ -417,8 +622,33 @@ const I18N = {
     bought: 'Bought {w}', needPoints: 'Not enough points · need {n}',
     allySummoned: 'Teammate joined · -10 pts', allyNoPoints: 'Not enough points · teammate costs 10', allyMax: 'Teammates full (max 3)',
     cView: 'Toggle view (V)', viewShort: 'VIEW', viewThird: 'Third-person view', viewFirst: 'First-person view', allyDown: 'Teammate down',
+    cShop: 'Shop (east supply depot)', cShopClose: 'Close shop', cBuild: 'Build mode (LMB place / R rotate)', cSkipWave: 'Skip next wave',
+    cUse: 'Use backpack items',
+    backpack: 'BACKPACK', bpHealth: 'MED', bpShield: 'SHIELD', bpSpeed: 'SPEED', bpAmmo: 'AMMO', bpGrenade: 'NADE',
+    toBackpack: 'added to backpack', useItem: 'Used {item}', noItem: 'No {item} in backpack', hpFull: 'Health already full', shieldFull: 'Shield already full',
+    chooseGun: 'Switch to a gun first', ammoUsed: 'Ammo +{n}',
+    shop: 'SHOP', shopTitle: 'POINT SHOP', shopSub: 'Spend kill points on weapons and supplies', shopWeapons: 'WEAPONS', shopSupplies: 'SUPPLIES',
+    shopPoints: 'POINTS {n}', buy: 'BUY {n}', owned: 'OWNED', ownedEquip: 'OWNED · EQUIP', closeShop: 'CLOSE [B]', purchased: 'Bought {item}', notEnough: 'Not enough points',
+    shopWeaponDesc: 'Permanent unlock', shopSupplyDesc: 'Goes into backpack', shopAmmoDesc: 'Goes into backpack, use on current gun', needShop: 'Buy this in the shop first',
+    pAmmoBox: 'Ammo box',
     buffSpeed: 'Speed', buffShield: 'Shield',
     waveIncoming: 'WAVE {n} INCOMING',
+    waveActive: 'CLEARING · {n} LEFT',
+    nextWaveIn: 'Next wave in {time} · press N to skip',
+    nextWaveShort: 'NEXT {time}',
+    waveCleared: 'WAVE {n} CLEARED',
+    waveNotCleared: 'Current wave is not cleared yet',
+    waveSkip: 'SKIP [N]',
+    shopPrompt: 'E / CLICK · ENTER DEPOT',
+    shopAway: 'The supply depot is on the east side — get close to enter',
+    shopName: 'EAST SUPPLY DEPOT',
+    buildShort: 'BUILD', buildMode: 'BUILD MODE', buildTip: 'LMB place · R rotate · C exit',
+    buildPlace: 'PLACE [LMB]', buildExit: 'EXIT [C]', buildCover: 'low cover', buildBlocks: 'blocks LOS', buildAuto: 'auto fire',
+    buildExited: 'Build mode off',
+    buildBarricade: 'Barricade', buildWall: 'Wall', buildTurret: 'Sentry Turret',
+    buildPlaced: 'Built {name} · -{n} pts', buildNoPoints: 'Not enough points · {name} costs {n}',
+    buildBlocked: 'Cannot build here · find another spot', buildOutside: 'Build point out of range',
+    buildDestroyed: '{name} destroyed', structureRepaired: 'Structure repaired',
   }
 };
 let LANG = 'en';
@@ -442,6 +672,9 @@ function applyLang() {
   if (wn && typeof STATE !== 'undefined' && STATE.currentWeapon) wn.textContent = tName(STATE.currentWeapon);
   if (typeof updateBuffs === 'function') updateBuffs();
   if (typeof updateHUD === 'function') updateHUD();
+  lastWaveHudKey = '';
+  if (typeof updateWaveHUD === 'function') updateWaveHUD(true);
+  if (typeof updateShopPrompt === 'function') updateShopPrompt();
 }
 function toggleLang() {
   LANG = LANG === 'zh' ? 'en' : 'zh';
@@ -590,11 +823,21 @@ const STATE = {
   rockets: [],
   grenades: [],
   pickups: [],
+  structures: [],
+  buildMode: false,
+  buildType: 'barricade',
+  buildRot: 0,
+  waveCountdown: 0,
+  waveActive: false,
+  waveSpawnRemaining: 0,
+  waveToken: 0,
   lastShot: 0,
   lastGrenade: 0,
   aiming: false,
   grenadeAiming: false,
   thirdPerson: false,
+  shopOpen: false,
+  inventory: { health: 0, shield: 0, speed: 0, ammo: 0 },
   buffs: { speed: 0, shield: 0 },
 };
 
@@ -648,7 +891,9 @@ function addBox(x, z, w, h, d, mat) {
   mesh.position.set(x, h / 2, z);
   mesh.castShadow = true; mesh.receiveShadow = true;
   scene.add(mesh);
-  obstacles.push({ mesh, minX: x - w/2, maxX: x + w/2, minZ: z - d/2, maxZ: z + d/2, height: h });
+  const ob = { mesh, minX: x - w/2, maxX: x + w/2, minZ: z - d/2, maxZ: z + d/2, height: h };
+  obstacles.push(ob);
+  return ob;
 }
 addBox(0, -50, 100, 6, 1, obMat2); addBox(0, 50, 100, 6, 1, obMat2);
 addBox(-50, 0, 1, 6, 100, obMat2); addBox(50, 0, 1, 6, 100, obMat2);
@@ -665,6 +910,101 @@ function addPillar(x, z) {
   obstacles.push({ mesh, minX: x - 1, maxX: x + 1, minZ: z - 1, maxZ: z + 1, height: 5 });
 }
 addPillar(-20, -20); addPillar(20, -20); addPillar(-20, 20); addPillar(20, 20);
+
+// ---------- 地图内商店建筑（东侧补给站） ----------
+const SHOP_CENTER = { x: 30, z: 22 };
+const SHOP_BOUNDS = { minX: 25, maxX: 35, minZ: 18, maxZ: 26 };
+const SHOP_ENTRY = { x: 27.4, z: 22, radius: 4.8 };
+const shopBuildingMat = new THREE.MeshStandardMaterial({ color: 0x6b4a26, roughness: 0.72, metalness: 0.25 });
+const shopFrameMat = new THREE.MeshStandardMaterial({ color: 0x2b2338, roughness: 0.5, metalness: 0.55 });
+const shopCounterMat = new THREE.MeshStandardMaterial({ color: 0x3c4658, roughness: 0.45, metalness: 0.6 });
+
+function insideShop(x, z, margin) {
+  margin = margin || 0;
+  return x > SHOP_BOUNDS.minX - margin && x < SHOP_BOUNDS.maxX + margin &&
+         z > SHOP_BOUNDS.minZ - margin && z < SHOP_BOUNDS.maxZ + margin;
+}
+function nearShop() {
+  // 商店门口触发区：西侧入口附近或店内，不从墙外隔墙触发
+  return player.pos.x > 20.0 && player.pos.x < 34.2 && Math.abs(player.pos.z - SHOP_CENTER.z) < 3.1;
+}
+
+function addShopBuilding() {
+  // 深色地板与黄色入口光带
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(9.2, 7.8),
+    new THREE.MeshStandardMaterial({ color: 0x151a24, roughness: 0.92, metalness: 0.08 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(SHOP_CENTER.x, 0.02, SHOP_CENTER.z);
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const roof = new THREE.Mesh(
+    new THREE.BoxGeometry(10.6, 0.24, 8.6),
+    new THREE.MeshStandardMaterial({ color: 0x2a1d14, roughness: 0.86, metalness: 0.12, side: THREE.DoubleSide })
+  );
+  roof.position.set(SHOP_CENTER.x, 3.72, SHOP_CENTER.z);
+  roof.castShadow = true;
+  roof.receiveShadow = true;
+  scene.add(roof);
+
+  const stripeMat = new THREE.MeshBasicMaterial({ color: 0xffcc33, transparent: true, opacity: 0.55 });
+  for (let i = 0; i < 4; i++) {
+    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 1.5), stripeMat);
+    stripe.rotation.x = -Math.PI / 2;
+    stripe.position.set(25.85, 0.035, 20.9 + i * 0.75);
+    scene.add(stripe);
+  }
+
+  // 三面墙 + 西侧留门洞（东侧地图的实体商店）
+  addBox(SHOP_BOUNDS.minX, 19.2, 1, 3.6, 2.6, shopBuildingMat);
+  addBox(SHOP_BOUNDS.minX, 24.8, 1, 3.6, 2.6, shopBuildingMat);
+  addBox(SHOP_BOUNDS.maxX, SHOP_CENTER.z, 1, 3.6, 8, shopBuildingMat);
+  addBox(SHOP_CENTER.x, SHOP_BOUNDS.minZ, 10, 3.6, 1, shopBuildingMat);
+  addBox(SHOP_CENTER.x, SHOP_BOUNDS.maxZ, 10, 3.6, 1, shopBuildingMat);
+
+  // 柜台与售货员（纯装饰，柜台有碰撞）
+  addBox(31.6, SHOP_CENTER.z, 1.5, 1.15, 4.4, shopCounterMat);
+  const clerkMat = new THREE.MeshStandardMaterial({ color: 0x8a6b4a, roughness: 0.8 });
+  const clerk = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.9, 4, 10), clerkMat);
+  clerk.position.set(32.7, 0.95, SHOP_CENTER.z);
+  clerk.castShadow = true;
+  scene.add(clerk);
+  const clerkHead = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), clerkMat);
+  clerkHead.position.set(32.7, 1.75, SHOP_CENTER.z);
+  scene.add(clerkHead);
+
+  // 门头招牌
+  const signCanvas = document.createElement('canvas');
+  signCanvas.width = 768; signCanvas.height = 192;
+  const sc = signCanvas.getContext('2d');
+  sc.fillStyle = '#17120b'; sc.fillRect(0, 0, 768, 192);
+  sc.strokeStyle = '#ffcc33'; sc.lineWidth = 8; sc.strokeRect(10, 10, 748, 172);
+  sc.fillStyle = '#ffcc33'; sc.font = 'bold 74px "Microsoft YaHei", "Segoe UI", sans-serif';
+  sc.textAlign = 'center'; sc.textBaseline = 'middle';
+  sc.fillText('补给站 · SUPPLY', 384, 92);
+  sc.fillStyle = '#ff8a3d'; sc.font = 'bold 26px "Segoe UI", sans-serif';
+  sc.fillText('ARMORY · MEDKIT · AMMO', 384, 150);
+  const signTex = new THREE.CanvasTexture(signCanvas);
+  signTex.colorSpace = THREE.SRGBColorSpace;
+  const sign = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.2, 1.1),
+    new THREE.MeshBasicMaterial({ map: signTex, side: THREE.DoubleSide })
+  );
+  sign.position.set(SHOP_BOUNDS.minX - 0.55, 3.05, SHOP_CENTER.z + 0.9);
+  sign.rotation.y = -Math.PI / 2;
+  scene.add(sign);
+
+  // 暖色补给站灯光
+  const shopLight = new THREE.PointLight(0xffcc66, 3.2, 20);
+  shopLight.position.set(SHOP_CENTER.x, 3.2, SHOP_CENTER.z);
+  scene.add(shopLight);
+  const doorLight = new THREE.PointLight(0xffaa55, 2.4, 11);
+  doorLight.position.set(SHOP_BOUNDS.minX + 1.5, 2.5, SHOP_CENTER.z);
+  scene.add(doorLight);
+}
+addShopBuilding();
 
 // ---------- 玩家 ----------
 const player = {
@@ -782,12 +1122,34 @@ const DIGIT_WEAPON = {
 };
 
 document.addEventListener('keydown', e => {
+  if (STATE.shopOpen) {
+    if (e.code === 'KeyB' || e.code === 'Escape') { e.preventDefault(); toggleShop(false); }
+    return;
+  }
+  if (STATE.playing && e.code === 'KeyB') { e.preventDefault(); tryOpenShop(); return; }
+  if (STATE.playing && e.code === 'KeyE') { e.preventDefault(); tryOpenShop(); return; }
+  if (STATE.playing && e.code === 'KeyN') { e.preventDefault(); skipWaveCountdown(); return; }
+  if (STATE.buildMode) {
+    keys[e.code] = true;
+    if (e.repeat) return;
+    if (e.code === 'KeyC' || e.code === 'Escape') { e.preventDefault(); closeBuildMode(); return; }
+    if (e.code === 'KeyR') { e.preventDefault(); STATE.buildRot = (STATE.buildRot + 1) % 4; updateBuildGhost(); return; }
+    if (e.code === 'Digit1') { setBuildType('barricade'); return; }
+    if (e.code === 'Digit2') { setBuildType('wall'); return; }
+    if (e.code === 'Digit3') { setBuildType('turret'); return; }
+    return;
+  }
   keys[e.code] = true;
   if (e.repeat) return;
   if (e.code === 'KeyR') tryReload();
   if (e.code === 'KeyG') beginGrenadeAim();
   if (e.code === 'KeyF') summonAlly();
   if (e.code === 'KeyV') toggleView();
+  if (e.code === 'KeyC') toggleBuildMode();
+  if (e.code === 'KeyH') useItem('health');
+  if (e.code === 'KeyJ') useItem('shield');
+  if (e.code === 'KeyK') useItem('speed');
+  if (e.code === 'KeyL') useItem('ammo');
   if (DIGIT_WEAPON[e.code]) trySelectWeapon(DIGIT_WEAPON[e.code]);
 });
 document.addEventListener('keyup', e => {
@@ -826,11 +1188,17 @@ canvas.addEventListener('click', () => {
 document.addEventListener('pointerlockchange', () => { mouseLocked = document.pointerLockElement === canvas; });
 
 document.addEventListener('mousedown', e => {
+  if (e.target && e.target.closest && e.target.closest('#build-hud, #shop-screen, #touch-ui, #shop-prompt, #wave-skip')) return;
   if (e.button === 0) {
+    if (STATE.playing && STATE.buildMode) {
+      if (mouseLocked) placeStructure();
+      mouseDown = false;
+      return;
+    }
     mouseDown = true;
     if (STATE.playing && mouseLocked) shoot();
   }
-  if (e.button === 2 && STATE.playing && mouseLocked) {
+  if (e.button === 2 && STATE.playing && !STATE.buildMode && mouseLocked) {
     STATE.aiming = true;
     document.body.classList.add('ads');
     if (STATE.currentWeapon === 'sniper' && !STATE.thirdPerson) document.body.classList.add('sniper');
@@ -937,6 +1305,31 @@ const btnAlly = document.getElementById('btn-ally');
 if (btnAlly) btnAlly.addEventListener('pointerdown', e => { e.preventDefault(); summonAlly(); });
 const btnView = document.getElementById('btn-view');
 if (btnView) btnView.addEventListener('pointerdown', e => { e.preventDefault(); toggleView(); });
+const btnShop = document.getElementById('btn-shop');
+if (btnShop) btnShop.addEventListener('pointerdown', e => { e.preventDefault(); tryOpenShop(); });
+const btnBuild = document.getElementById('btn-build');
+if (btnBuild) btnBuild.addEventListener('pointerdown', e => { e.preventDefault(); toggleBuildMode(); });
+const shopPromptEl = document.getElementById('shop-prompt');
+if (shopPromptEl) shopPromptEl.addEventListener('click', e => { e.preventDefault(); tryOpenShop(); });
+const waveSkipEl = document.getElementById('wave-skip');
+if (waveSkipEl) waveSkipEl.addEventListener('click', e => { e.preventDefault(); skipWaveCountdown(); });
+const buildPlaceBtn = document.getElementById('btn-build-place');
+if (buildPlaceBtn) buildPlaceBtn.addEventListener('click', e => { e.preventDefault(); placeStructure(); });
+const buildExitBtn = document.getElementById('btn-build-exit');
+if (buildExitBtn) buildExitBtn.addEventListener('click', e => { e.preventDefault(); closeBuildMode(); });
+document.querySelectorAll('.build-card').forEach(card => {
+  card.addEventListener('click', e => {
+    e.preventDefault();
+    setBuildType(card.getAttribute('data-build'));
+  });
+});
+const shopClose = document.getElementById('btn-shop-close');
+if (shopClose) shopClose.addEventListener('click', () => toggleShop(false));
+const shopScreenEl = document.getElementById('shop-screen');
+if (shopScreenEl) shopScreenEl.addEventListener('pointerdown', e => { if (e.target === shopScreenEl) toggleShop(false); });
+document.querySelectorAll('.bp-item').forEach(el => {
+  el.addEventListener('pointerdown', e => { e.preventDefault(); useItem(el.getAttribute('data-item')); });
+});
 const btnGrenade = document.getElementById('btn-grenade');
 if (btnGrenade) {
   btnGrenade.addEventListener('pointerdown', e => { e.preventDefault(); beginGrenadeAim(); });
@@ -1074,21 +1467,12 @@ function grantWeaponAmmo(w) {
   STATE.ammo[w].reserve = Math.max(STATE.ammo[w].reserve, def.reserveStart);
 }
 
-// 数字键：未拥有的枪械先扣积分购买，手枪与近战刀免费
+// 数字键只切换已拥有的枪械；未拥有必须按 B 到商店购买
 function trySelectWeapon(w) {
   if (!WEAPONS[w] || !STATE.playing) return;
   if (STATE.owned.indexOf(w) < 0) {
-    const cost = WEAPON_COSTS[w] || 0;
-    if (STATE.points >= cost) {
-      STATE.points -= cost;
-      STATE.owned.push(w);
-      grantWeaponAmmo(w);
-      showToast(t('bought', { w: tName(w) }));
-      updateHUD();
-    } else {
-      showToast(t('needPoints', { n: cost }));
-      return;
-    }
+    showToast(t('needShop'));
+    return;
   }
   switchWeapon(w);
 }
@@ -1115,22 +1499,22 @@ function updateCameraFov() {
 // ---------- 射击 ----------
 const raycaster = new THREE.Raycaster();
 
-// 命中的最近实体（墙/地面），用于阻止子弹穿墙
-function firstSolidHit(origin, dir, far) {
+// 命中的最近实体（墙/地面），用于阻止子弹穿墙；ignoreMesh 用于忽略目标结构自身
+function firstSolidHit(origin, dir, far, ignoreMesh) {
   raycaster.set(origin, dir);
   raycaster.far = far || 100;
-  const meshes = obstacles.map(o => o.mesh).concat([ground]);
+  const meshes = obstacles.filter(o => o.mesh !== ignoreMesh).map(o => o.mesh).concat([ground]);
   const hits = raycaster.intersectObjects(meshes, false);
   return hits.length ? hits[0] : null;
 }
 
 // 两点之间是否被墙挡住（敌人 AI / 近战判定共用）
-function losBlocked(from, to) {
+function losBlocked(from, to, ignoreMesh) {
   const dir = to.clone().sub(from);
   const dist = dir.length();
   if (dist < 0.01) return false;
   dir.normalize();
-  const hit = firstSolidHit(from, dir, dist);
+  const hit = firstSolidHit(from, dir, dist, ignoreMesh);
   return !!hit && hit.distance < dist - 0.25;
 }
 
@@ -1142,12 +1526,13 @@ function allyChest(ally) {
   return new THREE.Vector3(ally.mesh.position.x, ally.mesh.position.y + 1.2, ally.mesh.position.z);
 }
 
-// 敌人在玩家和存活队友中选择最近的目标
+// 敌人在玩家、存活队友和玩家结构中选择最近目标
 function pickEnemyTarget(enemy) {
   const ppos = new THREE.Vector3(player.pos.x, 0, player.pos.z);
   let best = {
     type: 'player',
     ally: null,
+    struct: null,
     pos: ppos.clone(),
     chest: new THREE.Vector3(player.pos.x, player.pos.y - 0.35, player.pos.z),
   };
@@ -1158,7 +1543,25 @@ function pickEnemyTarget(enemy) {
     const d = Math.hypot(enemy.mesh.position.x - apos.x, enemy.mesh.position.z - apos.z);
     if (d < bestDist) {
       bestDist = d;
-      best = { type: 'ally', ally: ally, pos: apos, chest: allyChest(ally) };
+      best = { type: 'ally', ally: ally, struct: null, pos: apos, chest: allyChest(ally) };
+    }
+  }
+  for (const s of STATE.structures) {
+    if (!s.alive) continue;
+    const ex = enemy.mesh.position.x, ez = enemy.mesh.position.z;
+    // 瞄准结构最近的表面，避免把敌方自身结构挡住视线
+    const nx = Math.max(s.minX, Math.min(s.maxX, ex));
+    const nz = Math.max(s.minZ, Math.min(s.maxZ, ez));
+    const d = Math.hypot(ex - nx, ez - nz);
+    if (d < bestDist) {
+      bestDist = d;
+      best = {
+        type: 'structure',
+        ally: null,
+        struct: s,
+        pos: new THREE.Vector3(nx, 0, nz),
+        chest: new THREE.Vector3(nx, Math.min(1.2, s.height * 0.6), nz),
+      };
     }
   }
   return best;
@@ -1227,7 +1630,7 @@ function spawnRocket(w) {
 }
 
 function shoot() {
-  if (!STATE.playing) return;
+  if (!STATE.playing || STATE.shopOpen || STATE.buildMode) return;
   const w = WEAPONS[STATE.currentWeapon];
   const a = STATE.ammo[STATE.currentWeapon];
   const now = performance.now();
@@ -1433,7 +1836,7 @@ function updateGrenadePathPreview() {
 }
 
 function beginGrenadeAim() {
-  if (!STATE.playing) return;
+  if (!STATE.playing || STATE.buildMode) return;
   if (STATE.grenadeCount <= 0) { showToast(t('noGrenade')); return; }
   STATE.grenadeAiming = true;
   ensureGrenadePath();
@@ -1711,25 +2114,184 @@ function updatePickups(dt) {
 function applyPickup(type) {
   playPickup();
   const info = PICKUP_TYPES[type];
-  if (info && info.ammoFor) {
-    const a = STATE.ammo[info.ammoFor];
-    a.reserve += info.amount;
-    showToast(t(info.labelKey));
-  } else {
-    showToast(t(info.labelKey));
+  if (type === 'grenade') {
+    STATE.grenadeCount++;
+  } else if (info && info.ammoFor) {
+    STATE.inventory.ammo++;
+  } else if (info) {
+    STATE.inventory[type] = (STATE.inventory[type] || 0) + 1;
   }
-  if (type === 'health') {
+  showToast(t(info.labelKey) + ' · ' + t('toBackpack'));
+  updateHUD();
+}
+
+// ---------- 背包使用 ----------
+const AMMO_PACK_ROUNDS = { pistol: 36, rifle: 60, shotgun: 18, sniper: 10, smg: 60, dmr: 30, rpg: 2 };
+
+function itemName(key) {
+  return t(key === 'health' ? 'pHealth' : key === 'shield' ? 'pShield' : key === 'speed' ? 'pSpeed' : key === 'ammo' ? 'pAmmoBox' : key === 'grenade' ? 'pGrenade' : 'pAmmoBox');
+}
+
+function updateBackpackUI() {
+  const inv = STATE.inventory;
+  const map = { health: inv.health, shield: inv.shield, speed: inv.speed, ammo: inv.ammo, grenade: STATE.grenadeCount };
+  for (const key of Object.keys(map)) {
+    const el = document.getElementById('bp-' + key);
+    if (el) el.textContent = map[key];
+    const card = document.querySelector('.bp-item[data-item="' + key + '"]');
+    if (card) card.classList.toggle('empty', map[key] <= 0);
+  }
+}
+
+function useItem(key) {
+  if (!STATE.playing || STATE.shopOpen) return;
+  const inv = STATE.inventory;
+  if (key === 'grenade') {
+    if (STATE.grenadeCount <= 0) { showToast(t('noItem', { item: t('bpGrenade') })); return; }
+    showToast(t('bpGrenade') + ' · G');
+    return;
+  }
+  if ((inv[key] || 0) <= 0) { showToast(t('noItem', { item: itemName(key) })); return; }
+  if (key === 'health') {
+    if (STATE.health >= STATE.maxHealth) { showToast(t('hpFull')); return; }
+    inv.health--;
     STATE.health = Math.min(STATE.maxHealth, STATE.health + 50);
-  } else if (type === 'speed') {
-    STATE.buffs.speed = 10;
-  } else if (type === 'shield') {
+    showToast(t('useItem', { item: t('pHealth') }));
+  } else if (key === 'shield') {
+    if (STATE.shield >= STATE.maxShield) { showToast(t('shieldFull')); return; }
+    inv.shield--;
     STATE.shield = STATE.maxShield;
     STATE.buffs.shield = 10;
-  } else if (type === 'grenade') {
-    STATE.grenadeCount++;
+    showToast(t('useItem', { item: t('pShield') }));
+    updateBuffs();
+  } else if (key === 'speed') {
+    inv.speed--;
+    STATE.buffs.speed = 10;
+    showToast(t('useItem', { item: t('pSpeed') }));
+    updateBuffs();
+  } else if (key === 'ammo') {
+    const w = WEAPONS[STATE.currentWeapon];
+    if (!w || w.melee) { showToast(t('chooseGun')); return; }
+    const rounds = AMMO_PACK_ROUNDS[STATE.currentWeapon] || 30;
+    inv.ammo--;
+    STATE.ammo[STATE.currentWeapon].reserve += rounds;
+    showToast(t('ammoUsed', { n: rounds }));
   }
   updateHUD();
-  updateBuffs();
+}
+
+// ---------- 积分商店 ----------
+const SHOP_SUPPLIES = [
+  { key: 'health', price: 15, nameKey: 'pHealth' },
+  { key: 'shield', price: 20, nameKey: 'pShield' },
+  { key: 'speed', price: 15, nameKey: 'pSpeed' },
+  { key: 'ammo', price: 10, nameKey: 'pAmmoBox' },
+  { key: 'grenade', price: 15, nameKey: 'pGrenade' },
+];
+
+function shopMsg(text) {
+  const el = document.getElementById('shop-msg');
+  if (el) el.textContent = text || '';
+}
+
+function buySupply(key) {
+  const item = SHOP_SUPPLIES.find(s => s.key === key);
+  if (!item) return;
+  if (STATE.points < item.price) { shopMsg(t('notEnough') + ' · ' + item.price); return; }
+  STATE.points -= item.price;
+  if (key === 'grenade') STATE.grenadeCount++;
+  else STATE.inventory[key]++;
+  shopMsg(t('purchased', { item: t(item.nameKey) }));
+  updateHUD();
+  renderShop();
+}
+
+function renderShop() {
+  const pointsEl = document.getElementById('shop-points');
+  if (pointsEl) pointsEl.textContent = t('shopPoints', { n: STATE.points });
+  const weaponsEl = document.getElementById('shop-weapons');
+  if (weaponsEl) {
+    weaponsEl.innerHTML = '';
+    for (const w of WEAPON_ORDER) {
+      const owned = STATE.owned.indexOf(w) >= 0;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'shop-card' + (owned ? ' owned' : '');
+      card.innerHTML = '<div class="sc-name">' + tName(w) + '</div>' +
+        '<div class="sc-desc">' + (owned ? t('ownedEquip') : t('shopWeaponDesc')) + '</div>' +
+        '<div class="sc-price">' + (owned ? '—' : t('buy', { n: WEAPON_COSTS[w] || 0 })) + '</div>';
+      card.addEventListener('click', () => {
+        if (STATE.owned.indexOf(w) >= 0) { switchWeapon(w); toggleShop(false); return; }
+        const cost = WEAPON_COSTS[w] || 0;
+        if (STATE.points < cost) { shopMsg(t('notEnough') + ' · ' + cost); return; }
+        STATE.points -= cost;
+        STATE.owned.push(w);
+        grantWeaponAmmo(w);
+        shopMsg(t('purchased', { item: tName(w) }));
+        updateHUD();
+        renderShop();
+      });
+      weaponsEl.appendChild(card);
+    }
+  }
+  const suppliesEl = document.getElementById('shop-supplies');
+  if (suppliesEl) {
+    suppliesEl.innerHTML = '';
+    for (const item of SHOP_SUPPLIES) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'shop-card';
+      card.innerHTML = '<div class="sc-name">' + t(item.nameKey) + '</div>' +
+        '<div class="sc-desc">' + (item.key === 'ammo' ? t('shopAmmoDesc') : t('shopSupplyDesc')) + '</div>' +
+        '<div class="sc-price">' + t('buy', { n: item.price }) + '</div>';
+      card.addEventListener('click', () => buySupply(item.key));
+      suppliesEl.appendChild(card);
+    }
+  }
+}
+
+function tryOpenShop() {
+  if (!STATE.playing) return;
+  if (STATE.shopOpen) return;
+  if (!nearShop()) { showToast(t('shopAway')); return; }
+  toggleShop(true);
+}
+
+function updateShopPrompt() {
+  const el = document.getElementById('shop-prompt');
+  if (!el) return;
+  const show = STATE.playing && !STATE.shopOpen && nearShop();
+  el.style.display = show ? 'block' : 'none';
+  if (show) el.textContent = t('shopPrompt');
+}
+
+function toggleShop(force) {
+  if (!STATE.playing) return;
+  const open = typeof force === 'boolean' ? force : !STATE.shopOpen;
+  if (open === STATE.shopOpen) return;
+  if (open && STATE.buildMode) closeBuildMode(true);
+  STATE.shopOpen = open;
+  const el = document.getElementById('shop-screen');
+  if (el) el.style.display = open ? 'flex' : 'none';
+  const promptEl = document.getElementById('shop-prompt');
+  if (promptEl) promptEl.style.display = 'none';
+  if (open) {
+    releaseLock();
+    mouseDown = false;
+    for (const k in keys) keys[k] = false;
+    touchState.firing = false;
+    touchState.moveX = 0; touchState.moveY = 0;
+    touchState.joyId = null; touchState.lookId = null;
+    STATE.aiming = false;
+    STATE.grenadeAiming = false;
+    hideGrenadePath();
+    document.body.classList.remove('ads', 'sniper');
+    updateCameraFov();
+    shopMsg('');
+    renderShop();
+  } else if (!IS_TOUCH) {
+    requestLock();
+  }
 }
 
 function showToast(text) {
@@ -1737,6 +2299,348 @@ function showToast(text) {
   t.textContent = text;
   t.style.opacity = '1';
   setTimeout(() => { t.style.opacity = '0'; }, 1500);
+}
+
+// ============================================================
+//  玩家建造系统：路障 / 高墙 / 哨戒炮
+// ============================================================
+const BUILD_TYPES = {
+  barricade: { price: 20, w: 3.2, h: 1.1, d: 0.7, hp: 160, color: 0x4c6274, nameKey: 'buildBarricade' },
+  wall:      { price: 35, w: 5.0, h: 3.0, d: 0.7, hp: 260, color: 0x5a536e, nameKey: 'buildWall' },
+  turret:    { price: 50, w: 1.4, h: 1.9, d: 1.4, hp: 130, color: 0x3b6870, nameKey: 'buildTurret' },
+};
+const BUILD_ORDER = ['barricade', 'wall', 'turret'];
+let buildGhost = null;
+
+function createStructureMesh(type, ghost) {
+  const spec = BUILD_TYPES[type];
+  const mat = new THREE.MeshStandardMaterial({
+    color: ghost ? 0x55ff99 : spec.color,
+    emissive: ghost ? 0x1e6644 : 0x000000,
+    transparent: !!ghost,
+    opacity: ghost ? 0.38 : 1,
+    roughness: 0.55,
+    metalness: 0.38,
+    depthWrite: !ghost,
+  });
+  const root = new THREE.Mesh(new THREE.BoxGeometry(spec.w, spec.h, spec.d), mat);
+  root.position.y = spec.h / 2;
+  root.castShadow = !ghost;
+  root.receiveShadow = !ghost;
+  root.userData.buildType = type;
+  if (ghost) return root;
+
+  if (type === 'barricade') {
+    const stripeMat = new THREE.MeshStandardMaterial({ color: 0xffcc33, emissive: 0x332200, roughness: 0.55 });
+    for (let i = -2; i <= 2; i++) {
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.72, 0.06), stripeMat);
+      stripe.position.set(i * 0.58, 0, spec.d / 2 + 0.03);
+      stripe.rotation.z = 0.36;
+      root.add(stripe);
+    }
+  } else if (type === 'wall') {
+    const capMat = new THREE.MeshStandardMaterial({ color: 0x8b83a8, roughness: 0.45, metalness: 0.5 });
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(spec.w + 0.16, 0.14, spec.d + 0.16), capMat);
+    cap.position.y = spec.h / 2 - 0.04;
+    root.add(cap);
+  } else if (type === 'turret') {
+    const headMat = new THREE.MeshStandardMaterial({ color: 0x202a34, roughness: 0.4, metalness: 0.7 });
+    const head = new THREE.Group();
+    head.position.y = 0.35;
+    const headBox = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.7, 0.95), headMat);
+    headBox.castShadow = true;
+    head.add(headBox);
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.95, 8), headMat);
+    barrel.rotation.x = Math.PI / 2;
+    barrel.position.set(0, 0.02, 0.72);
+    barrel.castShadow = true;
+    head.add(barrel);
+    const eye = new THREE.Mesh(
+      new THREE.SphereGeometry(0.09, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0x66ffff })
+    );
+    eye.position.set(0, 0.12, 0.5);
+    head.add(eye);
+    root.add(head);
+    root.userData.head = head;
+  }
+  return root;
+}
+
+function structureSpec(type) { return BUILD_TYPES[type] || BUILD_TYPES.barricade; }
+
+function getBuildPlacement() {
+  const spec = structureSpec(STATE.buildType);
+  const fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw);
+  const x = Math.max(-46, Math.min(46, player.pos.x + fx * 3.6));
+  const z = Math.max(-46, Math.min(46, player.pos.z + fz * 3.6));
+  let quarter = (Math.round(player.yaw / (Math.PI / 2)) + STATE.buildRot) % 4;
+  quarter = ((quarter % 4) + 4) % 4;
+  const rotY = quarter * Math.PI / 2;
+  const odd = quarter % 2 === 1;
+  const w = odd ? spec.d : spec.w, d = odd ? spec.w : spec.d;
+  return {
+    x: x, z: z, rotY: rotY, w: w, d: d,
+    minX: x - w / 2, maxX: x + w / 2,
+    minZ: z - d / 2, maxZ: z + d / 2,
+  };
+}
+
+function rectsOverlap(a, b) {
+  return a.maxX > b.minX && a.minX < b.maxX && a.maxZ > b.minZ && a.minZ < b.maxZ;
+}
+
+function isBuildPlacementValid(p) {
+  if (p.minX < -47 || p.maxX > 47 || p.minZ < -47 || p.maxZ > 47) return false;
+  // 商店建筑范围内（含墙体缓冲）不能建造
+  const shopZone = { minX: SHOP_BOUNDS.minX - 1.6, maxX: SHOP_BOUNDS.maxX + 1.6, minZ: SHOP_BOUNDS.minZ - 1.6, maxZ: SHOP_BOUNDS.maxZ + 1.6 };
+  if (rectsOverlap(p, shopZone)) return false;
+  for (const ob of obstacles) {
+    if (ob.height < 0.3) continue;
+    if (rectsOverlap(p, ob)) return false;
+  }
+  for (const enemy of STATE.enemies) {
+    if (!enemy.alive) continue;
+    const ex = enemy.mesh.position.x, ez = enemy.mesh.position.z;
+    if (ex > p.minX - 0.7 && ex < p.maxX + 0.7 && ez > p.minZ - 0.7 && ez < p.maxZ + 0.7) return false;
+  }
+  const pd = Math.hypot(player.pos.x - p.x, player.pos.z - p.z);
+  if (pd < 1.8) return false;
+  return true;
+}
+
+function refreshBuildGhost() {
+  if (buildGhost) { scene.remove(buildGhost); buildGhost = null; }
+  if (!STATE.buildMode) return;
+  buildGhost = createStructureMesh(STATE.buildType, true);
+  scene.add(buildGhost);
+  updateBuildGhost();
+}
+
+function updateBuildGhost() {
+  if (!STATE.buildMode || !buildGhost) return;
+  const spec = structureSpec(STATE.buildType);
+  const p = getBuildPlacement();
+  buildGhost.position.set(p.x, spec.h / 2, p.z);
+  buildGhost.rotation.y = p.rotY;
+  const valid = isBuildPlacementValid(p);
+  buildGhost.material.color.setHex(valid ? 0x55ff99 : 0xff4d5e);
+  buildGhost.material.emissive.setHex(valid ? 0x1e6644 : 0x66111c);
+  updateBuildHUD();
+}
+
+function openBuildMode() {
+  if (!STATE.playing || STATE.shopOpen || STATE.buildMode) return;
+  STATE.buildMode = true;
+  document.body.classList.add('building');
+  STATE.aiming = false;
+  STATE.grenadeAiming = false;
+  hideGrenadePath();
+  document.body.classList.remove('ads', 'sniper');
+  updateCameraFov();
+  refreshBuildGhost();
+  updateBuildHUD();
+  showToast(t('buildMode'));
+}
+
+function closeBuildMode(silent) {
+  if (!STATE.buildMode) return;
+  STATE.buildMode = false;
+  document.body.classList.remove('building');
+  if (buildGhost) { scene.remove(buildGhost); buildGhost = null; }
+  updateBuildHUD();
+  if (!silent) showToast(t('buildExited'));
+}
+
+function toggleBuildMode() {
+  if (STATE.buildMode) closeBuildMode();
+  else openBuildMode();
+}
+
+function setBuildType(type) {
+  if (!BUILD_TYPES[type]) return;
+  STATE.buildType = type;
+  if (STATE.buildMode) refreshBuildGhost();
+  updateBuildHUD();
+}
+
+function placeStructure() {
+  if (!STATE.playing || !STATE.buildMode || STATE.shopOpen) return;
+  const spec = structureSpec(STATE.buildType);
+  const p = getBuildPlacement();
+  if (p.minX < -47 || p.maxX > 47 || p.minZ < -47 || p.maxZ > 47) { showToast(t('buildOutside')); return; }
+  if (!isBuildPlacementValid(p)) { showToast(t('buildBlocked')); return; }
+  if (STATE.points < spec.price) { showToast(t('buildNoPoints', { name: t(spec.nameKey), n: spec.price })); return; }
+
+  STATE.points -= spec.price;
+  const mesh = createStructureMesh(STATE.buildType, false);
+  mesh.position.set(p.x, spec.h / 2, p.z);
+  mesh.rotation.y = p.rotY;
+  scene.add(mesh);
+
+  const bar = createEnemyBar();
+  bar.sprite.scale.set(1.8, 0.3, 1);
+  bar.sprite.position.set(0, spec.h / 2 + 0.36, 0);
+  mesh.add(bar.sprite);
+
+  const ob = {
+    mesh: mesh,
+    minX: p.x - p.w / 2, maxX: p.x + p.w / 2,
+    minZ: p.z - p.d / 2, maxZ: p.z + p.d / 2,
+    width: p.w, depth: p.d, height: spec.h,
+    structure: true,
+    kind: STATE.buildType,
+    hp: spec.hp, maxHp: spec.hp,
+    alive: true,
+    bar: bar,
+    cooldown: 0,
+  };
+  mesh.userData.structure = ob;
+  STATE.structures.push(ob);
+  obstacles.push(ob);
+  updateEnemyBar(ob);
+
+  showToast(t('buildPlaced', { name: t(spec.nameKey), n: spec.price }));
+  updateHUD();
+  updateBuildHUD();
+}
+
+function updateBuildHUD() {
+  const hud = document.getElementById('build-hud');
+  if (!hud) return;
+  hud.style.display = STATE.buildMode ? 'flex' : 'none';
+  if (!STATE.buildMode) return;
+  const spec = structureSpec(STATE.buildType);
+  document.querySelectorAll('.build-card').forEach(card => {
+    const type = card.getAttribute('data-build');
+    const s = structureSpec(type);
+    card.classList.toggle('selected', type === STATE.buildType);
+    card.classList.toggle('disabled', STATE.points < s.price);
+  });
+  const placeBtn = document.getElementById('btn-build-place');
+  if (placeBtn) {
+    const p = getBuildPlacement();
+    placeBtn.disabled = STATE.points < spec.price || !isBuildPlacementValid(p);
+  }
+  const tip = document.getElementById('build-tip');
+  if (tip) tip.textContent = t('buildTip');
+}
+
+function damageStructure(ob, amount) {
+  if (!ob || !ob.alive) return;
+  ob.hp -= amount;
+  updateEnemyBar(ob);
+  ob.mesh.traverse(c => {
+    if (c.isMesh && c.material && c.material.emissive) {
+      c.material.emissive.setHex(0xff4444);
+      setTimeout(() => { if (c.material && c.material.emissive) c.material.emissive.setHex(0x000000); }, 80);
+    }
+  });
+  if (ob.hp <= 0) destroyStructure(ob);
+}
+
+function destroyStructure(ob) {
+  if (!ob.alive) return;
+  ob.alive = false;
+  const idx = obstacles.indexOf(ob);
+  if (idx >= 0) obstacles.splice(idx, 1);
+  const si = STATE.structures.indexOf(ob);
+  if (si >= 0) STATE.structures.splice(si, 1);
+  if (ob.mesh) scene.remove(ob.mesh);
+  showToast(t('buildDestroyed', { name: t(structureSpec(ob.kind).nameKey) }));
+}
+
+function turretTracer(from, to) {
+  allyTracer(from, to, 0x66ffee);
+}
+
+function updateStructures(dt) {
+  for (const s of STATE.structures) {
+    if (!s.alive || s.kind !== 'turret') continue;
+    s.cooldown = (s.cooldown || 0) - dt;
+    const from = new THREE.Vector3(s.mesh.position.x, 1.45, s.mesh.position.z);
+    let target = null, best = 21;
+    for (const enemy of STATE.enemies) {
+      if (!enemy.alive) continue;
+      const d = Math.hypot(enemy.mesh.position.x - s.mesh.position.x, enemy.mesh.position.z - s.mesh.position.z);
+      if (d < best && !losBlocked(from, enemyChest(enemy), s.mesh)) {
+        best = d; target = enemy;
+      }
+    }
+    const head = s.mesh.userData.head;
+    if (!target) {
+      if (head) head.rotation.y += dt * 0.35;
+      continue;
+    }
+    if (head) head.rotation.y = Math.atan2(target.mesh.position.x - s.mesh.position.x, target.mesh.position.z - s.mesh.position.z);
+    if (s.cooldown <= 0) {
+      s.cooldown = 0.72;
+      const to = enemyChest(target);
+      turretTracer(from, to);
+      damageEnemy(target, 13);
+    }
+  }
+}
+
+// ---------- 波次到达倒计时 ----------
+const FIRST_WAVE_SECONDS = 35;
+const WAVE_BREAK_SECONDS = 120;
+
+function formatCountdown(sec) {
+  sec = Math.max(0, Math.ceil(sec));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function beginWaveCountdown(seconds, silent) {
+  if (!STATE.playing) return;
+  STATE.waveCountdown = Math.max(0, seconds);
+  STATE.waveActive = false;
+  if (!silent) showToast(t('nextWaveIn', { time: formatCountdown(STATE.waveCountdown) }));
+  updateWaveHUD(true);
+}
+
+function tickWaveCountdown(dt) {
+  if (STATE.waveCountdown > 0) {
+    STATE.waveCountdown -= dt;
+    if (STATE.waveCountdown <= 0) {
+      STATE.waveCountdown = 0;
+      spawnWave();
+    }
+  }
+  updateWaveHUD();
+}
+
+function skipWaveCountdown() {
+  if (!STATE.playing) return;
+  if (STATE.shopOpen) return;
+  if (STATE.waveCountdown <= 0) { showToast(t('waveNotCleared')); return; }
+  STATE.waveCountdown = 0;
+  spawnWave();
+}
+
+let lastWaveHudKey = '';
+function updateWaveHUD(force) {
+  if (!STATE.playing) return;
+  const timer = document.getElementById('wave-timer');
+  const skip = document.getElementById('wave-skip');
+  if (!timer || !skip) return;
+  let key, timerText, showSkip;
+  if (STATE.waveCountdown > 0) {
+    timerText = t('nextWaveShort', { time: formatCountdown(STATE.waveCountdown) });
+    key = 'c' + Math.ceil(STATE.waveCountdown);
+    showSkip = true;
+  } else {
+    const alive = STATE.enemies.filter(e => e.alive).length;
+    timerText = t('waveActive', { n: alive });
+    key = 'a' + alive + '_' + STATE.wave;
+    showSkip = false;
+  }
+  if (!force && key === lastWaveHudKey) return;
+  lastWaveHudKey = key;
+  timer.textContent = timerText;
+  skip.style.display = showSkip ? 'inline-block' : 'none';
 }
 
 function updateBuffs() {
@@ -1829,7 +2733,7 @@ function spawnEnemy() {
   do {
     x = (Math.random() - 0.5) * 80;
     z = (Math.random() - 0.5) * 80;
-  } while (Math.hypot(x - player.pos.x, z - player.pos.z) < 15 || collidesAt(x, z));
+  } while (Math.hypot(x - player.pos.x, z - player.pos.z) < 15 || collidesAt(x, z) || insideShop(x, z, 1.5));
 
   group.position.set(x, 0, z);
   scene.add(group);
@@ -1922,6 +2826,8 @@ function hitEnemyTarget(enemy, target, mult) {
   if (!target) return;
   if (target.type === 'ally') {
     damageAlly(target.ally, enemy.damage * (mult || 1));
+  } else if (target.type === 'structure') {
+    damageStructure(target.struct, enemy.damage * (mult || 1) * 1.25);
   } else {
     damagePlayer(enemy.damage * (mult || 1));
   }
@@ -1932,7 +2838,8 @@ function updateEnemies(dt) {
   for (const enemy of STATE.enemies) {
     if (!enemy.alive) continue;
     const mesh = enemy.mesh;
-    const target = pickEnemyTarget(enemy);
+    let target = pickEnemyTarget(enemy);
+    if (target.type === 'structure' && (!target.struct || !target.struct.alive)) target = pickEnemyTarget(enemy);
     const dx = target.pos.x - mesh.position.x;
     const dz = target.pos.z - mesh.position.z;
     const dist = Math.hypot(dx, dz);
@@ -1947,7 +2854,7 @@ function updateEnemies(dt) {
       enemy.losTimer -= dt;
       if (enemy.losTimer <= 0) {
         enemy.losTimer = 0.3;
-        enemy.hasLos = !losBlocked(enemyChest(enemy), target.chest);
+        enemy.hasLos = !losBlocked(enemyChest(enemy), target.chest, target.type === 'structure' ? target.struct.mesh : null);
       }
 
       if (dodging) {
@@ -2052,6 +2959,19 @@ function updateEnemyBullets(dt) {
         }
       }
     }
+    // 敌方弹丸能击中玩家建造的结构
+    if (!b.hit) {
+      for (const s of STATE.structures) {
+        if (!s.alive) continue;
+        if (p.x > s.minX - 0.08 && p.x < s.maxX + 0.08 &&
+            p.z > s.minZ - 0.08 && p.z < s.maxZ + 0.08 &&
+            p.y < s.height + 0.1) {
+          b.hit = true;
+          damageStructure(s, b.damage * 0.9);
+          break;
+        }
+      }
+    }
     if (b.life <= 0 || p.y < 0.1 || collidesAt(p.x, p.z, 0.05)) b.hit = true;
   }
   STATE.bullets = STATE.bullets.filter(b => {
@@ -2111,9 +3031,9 @@ function summonAlly() {
   updateHUD();
 }
 
-function allyTracer(from, to) {
+function allyTracer(from, to, color) {
   const geo = new THREE.BufferGeometry().setFromPoints([from, to]);
-  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0.9 }));
+  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: color || 0x9fe8ff, transparent: true, opacity: 0.9 }));
   scene.add(line);
   setTimeout(() => scene.remove(line), 90);
 }
@@ -2212,18 +3132,33 @@ function damagePlayer(amount) {
 
 // ---------- 波次 ----------
 function spawnWave() {
+  if (!STATE.playing) return;
+  STATE.waveCountdown = 0;
+  STATE.waveActive = true;
+  showToast(t('waveIncoming', { n: STATE.wave }));
   const count = 3 + STATE.wave * 2;
-  for (let i = 0; i < count; i++) setTimeout(() => spawnEnemy(), i * 400);
+  const token = ++STATE.waveToken;
+  STATE.waveSpawnRemaining = count;
+  for (let i = 0; i < count; i++) setTimeout(() => {
+    if (!STATE.playing || !STATE.waveActive || token !== STATE.waveToken) return;
+    spawnEnemy();
+    STATE.waveSpawnRemaining = Math.max(0, STATE.waveSpawnRemaining - 1);
+    checkWaveComplete();
+  }, i * 400);
 }
 function checkWaveComplete() {
+  if (!STATE.playing || !STATE.waveActive) return;
+  if (STATE.waveSpawnRemaining > 0) return;
   const alive = STATE.enemies.filter(e => e.alive).length;
-  if (alive === 0 && STATE.playing) {
+  if (alive === 0) {
+    STATE.waveActive = false;
+    const cleared = STATE.wave;
     STATE.wave++;
     STATE.health = Math.min(STATE.health + 25, STATE.maxHealth);
     updateHUD();
-    showToast(t('waveIncoming', { n: STATE.wave }));
     dropAmmoNearPlayer(2, true);
-    setTimeout(() => spawnWave(), 2000);
+    showToast(t('waveCleared', { n: cleared }) + ' · ' + t('nextWaveIn', { time: formatCountdown(WAVE_BREAK_SECONDS) }));
+    beginWaveCountdown(WAVE_BREAK_SECONDS, true);
   }
 }
 
@@ -2255,6 +3190,26 @@ function updateMinimap() {
     const h = (ob.maxZ - ob.minZ) * scale;
     ctx.fillRect(x - w/2, y - h/2, w, h);
   }
+  // 商店建筑标记
+  const shopX = cx + SHOP_CENTER.x * scale;
+  const shopY = cy + SHOP_CENTER.z * scale;
+  ctx.fillStyle = 'rgba(255,204,51,0.95)';
+  ctx.fillRect(shopX - 4, shopY - 4, 8, 8);
+  ctx.strokeStyle = 'rgba(255,204,51,0.65)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(shopX - 8, shopY - 8, 16, 16);
+
+  // 玩家建造的结构
+  for (const s of STATE.structures) {
+    if (!s.alive) continue;
+    const x = cx + (s.minX + s.maxX) / 2 * scale;
+    const y = cy + (s.minZ + s.maxZ) / 2 * scale;
+    const w = Math.max(3, (s.maxX - s.minX) * scale);
+    const h = Math.max(3, (s.maxZ - s.minZ) * scale);
+    ctx.fillStyle = '#55e6ff';
+    ctx.fillRect(x - w / 2, y - h / 2, w, h);
+  }
+
   for (const p of STATE.pickups) {
     const x = cx + p.mesh.position.x * scale;
     const y = cy + p.mesh.position.z * scale;
@@ -2317,7 +3272,9 @@ function updateHUD() {
   if (pointsEl) pointsEl.textContent = STATE.points;
   const nadeEl = document.getElementById('grenade-count');
   if (nadeEl) nadeEl.textContent = STATE.grenadeCount;
+  updateBackpackUI();
   refreshWeaponSlots();
+  if (STATE.buildMode) updateBuildHUD();
 }
 
 // ---------- 游戏循环 ----------
@@ -2329,7 +3286,7 @@ function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
 
-  if (STATE.playing) {
+  if (STATE.playing && !STATE.shopOpen) {
     if (STATE.buffs.speed > 0) { STATE.buffs.speed -= dt; if (STATE.buffs.speed <= 0) updateBuffs(); }
     if (STATE.buffs.shield > 0) { STATE.buffs.shield -= dt; if (STATE.buffs.shield <= 0) updateBuffs(); }
 
@@ -2405,11 +3362,15 @@ function animate() {
     updateEnemies(dt);
     updateEnemyBullets(dt);
     updateAllies(dt);
+    updateStructures(dt);
     updateRockets(dt);
     updateGrenades(dt);
     updateGrenadePathPreview();
     updatePickups(dt);
     updateMinimap();
+    tickWaveCountdown(dt);
+    updateShopPrompt();
+    if (STATE.buildMode) updateBuildGhost();
 
     pickupTimer += dt;
     if (pickupTimer > 8) { pickupTimer = 0; spawnPickup(); }
@@ -2441,9 +3402,33 @@ function startGame() {
   STATE.shotsFired = 0; STATE.shotsHit = 0;
   STATE.reloading = false; STATE.aiming = false; STATE.grenadeAiming = false;
   STATE.thirdPerson = false;
+  STATE.shopOpen = false;
+  STATE.buildMode = false;
+  document.body.classList.remove('building');
+  STATE.buildType = 'barricade';
+  STATE.buildRot = 0;
+  STATE.waveCountdown = 0;
+  STATE.waveActive = false;
+  STATE.waveSpawnRemaining = 0;
+  STATE.waveToken++;
+  lastWaveHudKey = '';
+  STATE.inventory = { health: 0, shield: 0, speed: 0, ammo: 0 };
+  const shopEl = document.getElementById('shop-screen');
+  if (shopEl) shopEl.style.display = 'none';
+  shopMsg('');
   applyViewMode();
   STATE.buffs = { speed: 0, shield: 0 };
   hideGrenadePath();
+  if (buildGhost) { scene.remove(buildGhost); buildGhost = null; }
+  updateBuildHUD();
+  const promptEl = document.getElementById('shop-prompt');
+  if (promptEl) promptEl.style.display = 'none';
+  STATE.structures.forEach(s => {
+    scene.remove(s.mesh);
+    const oi = obstacles.indexOf(s);
+    if (oi >= 0) obstacles.splice(oi, 1);
+  });
+  STATE.structures = [];
   STATE.allies.forEach(a => scene.remove(a.mesh)); STATE.allies = [];
   STATE.rockets.forEach(r => scene.remove(r.mesh)); STATE.rockets = [];
   STATE.grenades.forEach(g => scene.remove(g.mesh)); STATE.grenades = [];
@@ -2466,9 +3451,10 @@ function startGame() {
   updateCameraFov();
   updateHUD();
   updateBuffs();
+  beginWaveCountdown(FIRST_WAVE_SECONDS);
   requestLock();
   setTimeout(() => {
-    spawnWave();
+    if (!STATE.playing) return;
     spawnPickup();
     spawnPickup();
     spawnPickup('grenade');
@@ -2481,6 +3467,16 @@ function startGame() {
 
 function gameOver() {
   STATE.playing = false;
+  STATE.shopOpen = false;
+  STATE.waveCountdown = 0;
+  STATE.waveActive = false;
+  STATE.waveSpawnRemaining = 0;
+  STATE.waveToken++;
+  closeBuildMode(true);
+  const promptEl = document.getElementById('shop-prompt');
+  if (promptEl) promptEl.style.display = 'none';
+  const shopEl = document.getElementById('shop-screen');
+  if (shopEl) shopEl.style.display = 'none';
   STATE.grenadeAiming = false;
   hideGrenadePath();
   releaseLock();
