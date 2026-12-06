@@ -160,7 +160,7 @@
   <header>
     <div class="badge">Index</div>
     <h1 data-i18n="h1">站点入口</h1>
-    <p class="sub" data-i18n="sub">这里收录我放在公网上的页面：一个 FPS 展示页、几个小游戏、一个离线可用的小工具。</p>
+    <p class="sub" data-i18n="sub">这里收录我放在公网上的页面：一个 FPS 展示页、几个小游戏，还有一组离线可用的小工具。</p>
   </header>
 
   <main class="grid">
@@ -218,6 +218,17 @@
         <span class="tag" data-i18n="tExport">可导出</span>
       </div>
     </a>
+
+    <a class="card" href="tools/">
+      <div class="icon">T</div>
+      <h2 class="name"><span data-i18n="toolsName">工具箱</span> <span class="arrow">→</span></h2>
+      <p class="desc" data-i18n="toolsDesc">时间戳转换、单位换算、JSON 格式化、Markdown 预览、图片压缩、抽奖转盘。</p>
+      <div class="tags">
+        <span class="tag" data-i18n="tTool">工具</span>
+        <span class="tag" data-i18n="tSix">6 个</span>
+        <span class="tag" data-i18n="tOffline">离线可用</span>
+      </div>
+    </a>
   </main>
 
   <footer>
@@ -230,11 +241,13 @@
 var I18N = {
   zh: {
     h1: '站点入口',
-    sub: '这里收录我放在公网上的页面：一个 FPS 展示页、几个小游戏、一个离线可用的小工具。',
+    sub: '这里收录我放在公网上的页面：一个 FPS 展示页、几个小游戏，还有一组离线可用的小工具。',
     fpsName: '竞技场 FPS', fpsDesc: '竞技场题材的第一人称射击页，打开即玩：弹药靠拾取，敌人会开火。',
     snakeName: '贪吃蛇', snakeDesc: '20×20 棋盘，吃一颗长一节，越吃越快，撞墙或咬到自己就结束。',
     breakoutName: '打砖块', breakoutDesc: '清空砖块进下一关，挡板接球角度决定反弹方向，一关比一关快。',
     qrName: '二维码生成器', qrDesc: '输入任意文字或链接即时生成二维码，纯本地编码，内容不出浏览器。',
+    toolsName: '工具箱', toolsDesc: '时间戳转换、单位换算、JSON 格式化、Markdown 预览、图片压缩、抽奖转盘。',
+    tSix: '6 个',
     g2048Desc: '经典数字合并小游戏，键盘方向键或手机滑动都能玩。',
     tFps: 'FPS', tMobile: '手机可玩', tSingle: '单页', tGame: '小游戏', tFrontend: '纯前端',
     tLevels: '关卡', tTool: '工具', tOffline: '离线可用', tExport: '可导出',
@@ -242,11 +255,13 @@ var I18N = {
   },
   en: {
     h1: 'Site Index',
-    sub: 'Everything I have published: an FPS showcase, a few small games, and an offline utility.',
+    sub: 'Everything I have published: an FPS showcase, a few small games, and a set of offline utilities.',
     fpsName: 'Arena FPS', fpsDesc: 'First-person arena shooter, playable instantly: ammo comes from pickups, some enemies shoot back.',
     snakeName: 'Snake', snakeDesc: '20×20 board, each apple grows the snake and speeds it up; walls and your own tail end the run.',
     breakoutName: 'Breakout', breakoutDesc: 'Clear the bricks to reach the next stage; paddle angle sets the bounce, and every stage is faster.',
     qrName: 'QR Code Generator', qrDesc: 'Turn any text or link into a QR code instantly. Encoding is local, nothing leaves the browser.',
+    toolsName: 'Toolbox', toolsDesc: 'Timestamp converter, unit converter, JSON formatter, Markdown preview, image compressor, lottery wheel.',
+    tSix: '6 tools',
     g2048Desc: 'The classic merge puzzle. Arrow keys on desktop, swipe on phones.',
     tFps: 'FPS', tMobile: 'Mobile ready', tSingle: 'Single page', tGame: 'Game', tFrontend: 'Pure front-end',
     tLevels: 'Stages', tTool: 'Tool', tOffline: 'Offline', tExport: 'Exportable',
