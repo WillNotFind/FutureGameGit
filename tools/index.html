@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具箱</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff6a3d'/><text x='32' y='46' font-size='34' font-family='Helvetica,Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%230b0d12'>W</text></svg>">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --card: #14171f;
+    --line: rgba(255,255,255,0.08);
+    --text: #e8ebf2;
+    --muted: #8b93a7;
+    --accent: #ff6a3d;
+    --ok: #45c98a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    background-image:
+      radial-gradient(900px 480px at 12% -8%, rgba(255,106,61,0.13), transparent 60%),
+      radial-gradient(760px 460px at 92% 0%, rgba(58,120,255,0.10), transparent 65%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 22px 64px; }
+  .back {
+    display: inline-block; color: var(--muted); text-decoration: none;
+    font-size: 13px; margin-bottom: 22px;
+  }
+  .back:hover { color: var(--accent); }
+  h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); font-size: 14px; margin: 0 0 30px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .tab {
+    font: inherit; font-size: 13.5px; color: var(--muted);
+    background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 16px; cursor: pointer;
+    transition: all .16s ease;
+  }
+  .tab:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+  .tab.on {
+    color: #1a1a1a; background: var(--accent); border-color: var(--accent); font-weight: 600;
+  }
+  .panel {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px;
+  }
+  .panel[hidden] { display: none; }
+  .panel h2 { font-size: 17px; margin: 0 0 6px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+  label.f { display: block; font-size: 12.5px; color: var(--muted); margin: 0 0 6px; letter-spacing: .02em; }
+  input[type=text], input[type=number], input[type=datetime-local], textarea, select {
+    width: 100%; font: inherit; font-size: 14px; color: var(--text);
+    background: #0e1118; border: 1px solid var(--line); border-radius: 9px;
+    padding: 10px 12px; outline: none; transition: border-color .16s ease;
+  }
+  input:focus, textarea:focus, select:focus { border-color: rgba(255,106,61,0.6); }
+  textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+  select { cursor: pointer; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > div { flex: 1 1 160px; min-width: 0; }
+  .btn {
+    font: inherit; font-size: 13.5px; color: var(--text); cursor: pointer;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+    border-radius: 9px; padding: 8px 14px; transition: all .16s ease;
+  }
+  .btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); }
+  .btn.primary { background: var(--accent); color: #1a1a1a; border-color: var(--accent); font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .out {
+    margin-top: 16px; background: #0e1118; border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 16px; font-size: 13.5px; min-height: 20px;
+    word-break: break-all;
+  }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 13.5px; }
+  .kv span:first-child { color: var(--muted); }
+  .kv b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  .preview {
+    background: #0e1118; border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px; overflow: auto; min-height: 160px; font-size: 14px;
+  }
+  .preview h1, .preview h2, .preview h3 { margin: 14px 0 8px; line-height: 1.35; }
+  .preview h1 { font-size: 22px; } .preview h2 { font-size: 18px; } .preview h3 { font-size: 16px; }
+  .preview p { margin: 8px 0; }
+  .preview code { background: rgba(255,255,255,0.08); padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+  .preview pre { background: #080a0f; border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+  .preview pre code { background: none; padding: 0; }
+  .preview blockquote { margin: 10px 0; padding: 4px 14px; border-left: 3px solid var(--accent); color: var(--muted); }
+  .preview ul, .preview ol { padding-left: 22px; margin: 8px 0; }
+  .preview hr { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
+  .preview a { color: var(--accent); }
+  #wheelCv { display: block; margin: 0 auto; max-width: 100%; }
+  .drop {
+    border: 1px dashed rgba(255,255,255,0.2); border-radius: 12px; padding: 28px 18px;
+    text-align: center; color: var(--muted); font-size: 13.5px; cursor: pointer;
+    transition: all .16s ease;
+  }
+  .drop:hover, .drop.over { border-color: var(--accent); color: var(--text); background: rgba(255,106,61,0.05); }
+  .thumb { max-width: 100%; border-radius: 10px; margin-top: 14px; display: block; }
+  .err { color: #ff8a65; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 14px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 返回首页</a>
+  <h1>工具箱</h1>
+  <p class="lead">全部在浏览器本地运行，不联网、不上传任何内容。</p>
+
+  <div class="tabs">
+    <button class="tab" data-tab="ts">时间戳</button>
+    <button class="tab" data-tab="unit">单位换算</button>
+    <button class="tab" data-tab="text">文本 / JSON</button>
+    <button class="tab" data-tab="md">Markdown</button>
+    <button class="tab" data-tab="img">图片压缩</button>
+    <button class="tab" data-tab="wheel">抽奖转盘</button>
+  </div>
+
+  <!-- ========== 时间戳 ========== -->
+  <section class="panel" id="ts" hidden>
+    <h2>时间戳转换</h2>
+    <p class="hint">Unix 时间戳与日期时间互转，同时给出本地时区与 UTC。</p>
+    <div class="out" id="tsNow">—</div>
+    <div class="row" style="margin-top:18px">
+      <div>
+        <label class="f" for="tsIn">时间戳</label>
+        <input type="text" id="tsIn" placeholder="1735689600 或 1735689600000">
+      </div>
+      <div>
+        <label class="f" for="tsUnit">单位</label>
+        <select id="tsUnit"><option value="s">秒</option><option value="ms">毫秒</option></select>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn primary" id="tsToDate">转成日期</button>
+      <button class="btn" id="tsFillNow">填入当前</button>
+    </div>
+    <div class="out" id="tsOut">—</div>
+    <div class="row" style="margin-top:18px">
+      <div>
+        <label class="f" for="dtIn">日期时间（本地）</label>
+        <input type="datetime-local" id="dtIn">
+      </div>
+    </div>
+    <div class="btns"><button class="btn primary" id="dtToTs">转成时间戳</button></div>
+    <div class="out" id="dtOut">—</div>
+  </section>
+
+  <!-- ========== 单位换算 ========== -->
+  <section class="panel" id="unit" hidden>
+    <h2>单位换算</h2>
+    <p class="hint">长度、质量、面积、体积、速度、数据、时间。</p>
+    <div class="row">
+      <div>
+        <label class="f" for="uCat">类别</label>
+        <select id="uCat"></select>
+      </div>
+      <div>
+        <label class="f" for="uFrom">从</label>
+        <select id="uFrom"></select>
+      </div>
+      <div>
+        <label class="f" for="uTo">到</label>
+        <select id="uTo"></select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div style="flex:2 1 240px">
+        <label class="f" for="uVal">数值</label>
+        <input type="text" id="uVal" value="1">
+      </div>
+    </div>
+    <div class="out" id="uOut">—</div>
+  </section>
+
+  <!-- ========== 文本 / JSON ========== -->
+  <section class="panel" id="text" hidden>
+    <h2>文本 / JSON 处理</h2>
+    <p class="hint">统计、大小写、去重、排序、JSON 美化、编解码。</p>
+    <textarea id="txtArea" placeholder="在这里粘贴文本…"></textarea>
+    <div class="btns">
+      <button class="btn" data-act="stat">统计</button>
+      <button class="btn" data-act="upper">大写</button>
+      <button class="btn" data-act="lower">小写</button>
+      <button class="btn" data-act="blank">去空行</button>
+      <button class="btn" data-act="uniq">去重</button>
+      <button class="btn" data-act="sort">排序</button>
+      <button class="btn" data-act="jsonpretty">JSON 美化</button>
+      <button class="btn" data-act="jsonmin">JSON 压缩</button>
+      <button class="btn" data-act="b64enc">Base64 编码</button>
+      <button class="btn" data-act="b64dec">Base64 解码</button>
+      <button class="btn" data-act="urlenc">URL 编码</button>
+      <button class="btn" data-act="urldec">URL 解码</button>
+      <button class="btn" data-act="clear">清空</button>
+    </div>
+    <div class="out" id="txtOut">—</div>
+  </section>
+
+  <!-- ========== Markdown ========== -->
+  <section class="panel" id="md" hidden>
+    <h2>Markdown 预览</h2>
+    <p class="hint">左边写，右边实时渲染。支持标题、列表、引用、代码块、链接、粗斜体。</p>
+    <div class="grid2">
+      <div>
+        <textarea id="mdIn" style="min-height:360px"># 标题一
+
+普通段落，支持**粗体**、*斜体*、`行内代码` 和 [链接](https://example.com)。
+
+## 列表
+
+- 第一项
+- 第二项
+  - 嵌套项
+
+1. 有序一
+2. 有序二
+
+> 引用块
+
+```js
+console.log('代码块');
+```
+
+---
+</textarea>
+      </div>
+      <div class="preview" id="mdOut"></div>
+    </div>
+  </section>
+
+  <!-- ========== 图片压缩 ========== -->
+  <section class="panel" id="img" hidden>
+    <h2>图片压缩</h2>
+    <p class="hint">纯本地 canvas 重编码，图片不会离开你的设备。</p>
+    <div class="drop" id="drop">点击选择图片，或把图片拖到这里</div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="row" style="margin-top:16px">
+      <div>
+        <label class="f" for="imgQ">质量 <span id="imgQv">0.8</span></label>
+        <input type="range" id="imgQ" min="0.1" max="1" step="0.05" value="0.8">
+      </div>
+      <div>
+        <label class="f" for="imgMax">最长边（px）</label>
+        <input type="number" id="imgMax" value="0" min="0" step="10">
+      </div>
+      <div>
+        <label class="f" for="imgFmt">格式</label>
+        <select id="imgFmt">
+          <option value="image/jpeg">JPEG</option>
+          <option value="image/webp">WebP</option>
+          <option value="image/png">PNG（无损）</option>
+        </select>
+      </div>
+    </div>
+    <div class="btns"><button class="btn primary" id="imgGo">压缩</button><button class="btn" id="imgDl">下载</button></div>
+    <div class="out" id="imgOut">—</div>
+    <img class="thumb" id="imgPrev" alt="">
+  </section>
+
+  <!-- ========== 抽奖转盘 ========== -->
+  <section class="panel" id="wheel" hidden>
+    <h2>抽奖转盘</h2>
+    <p class="hint">每行一个选项，点开始随机转动。</p>
+    <div class="grid2">
+      <div>
+        <label class="f" for="wIn">选项</label>
+        <textarea id="wIn" style="min-height:200px">一等奖
+二等奖
+三等奖
+谢谢参与
+再来一次</textarea>
+        <div class="btns"><button class="btn primary" id="wSpin">开始</button></div>
+        <div class="out" id="wOut">—</div>
+      </div>
+      <div><canvas id="wheelCv" width="360" height="360"></canvas></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- 标签切换 ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function show(id) {
+    var found = false;
+    panels.forEach(function (p) { var on = p.id === id; p.hidden = !on; if (on) found = true; });
+    if (!found) { panels[0].hidden = false; id = panels[0].id; }
+    tabs.forEach(function (t) { t.classList.toggle('on', t.dataset.tab === id); });
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    if (id === 'wheel') drawWheel();
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); }); });
+
+  /* ---------- 时间戳 ---------- */
+  function pad(v) { return v < 10 ? '0' + v : '' + v; }
+  function fmt(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' +
+      pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  function tickNow() {
+    var now = Date.now();
+    $('tsNow').innerHTML =
+      '<div class="kv"><span>当前时间</span><b>' + fmt(new Date(now)) + '</b></div>' +
+      '<div class="kv"><span>秒</span><b>' + Math.floor(now / 1000) + '</b></div>' +
+      '<div class="kv"><span>毫秒</span><b>' + now + '</b></div>';
+  }
+  tickNow(); setInterval(tickNow, 1000);
+
+  $('tsToDate').addEventListener('click', function () {
+    var raw = $('tsIn').value.trim();
+    if (!/^-?\d+$/.test(raw)) { $('tsOut').innerHTML = '<span class="err">请输入纯数字时间戳</span>'; return; }
+    var ms = parseInt(raw, 10) * ($('tsUnit').value === 's' ? 1000 : 1);
+    var d = new Date(ms);
+    if (isNaN(d.getTime())) { $('tsOut').innerHTML = '<span class="err">超出可表示范围</span>'; return; }
+    $('tsOut').innerHTML =
+      '<div class="kv"><span>本地时间</span><b>' + fmt(d) + '</b></div>' +
+      '<div class="kv"><span>UTC</span><b>' + d.toISOString().replace('T', ' ').slice(0, 19) + '</b></div>' +
+      '<div class="kv"><span>ISO 8601</span><b>' + d.toISOString() + '</b></div>';
+  });
+  $('tsFillNow').addEventListener('click', function () {
+    var now = Date.now();
+    $('tsUnit').value = 's'; $('tsIn').value = Math.floor(now / 1000);
+  });
+  $('dtToTs').addEventListener('click', function () {
+    var v = $('dtIn').value;
+    if (!v) { $('dtOut').innerHTML = '<span class="err">请选择日期时间</span>'; return; }
+    var d = new Date(v);
+    $('dtOut').innerHTML =
+      '<div class="kv"><span>秒</span><b>' + Math.floor(d.getTime() / 1000) + '</b></div>' +
+      '<div class="kv"><span>毫秒</span><b>' + d.getTime() + '</b></div>';
+  });
+
+  /* ---------- 单位换算 ---------- */
+  var UNITS = {
+    '长度': { '毫米': 0.001, '厘米': 0.01, '米': 1, '千米': 1000, '英寸': 0.0254, '英尺': 0.3048, '英里': 1609.344, '海里': 1852 },
+    '质量': { '毫克': 1e-6, '克': 0.001, '千克': 1, '吨': 1000, '磅': 0.45359237, '盎司': 0.028349523125 },
+    '面积': { '平方厘米': 1e-4, '平方米': 1, '平方千米': 1e6, '公顷': 1e4, '亩': 666.6666667, '平方英尺': 0.09290304 },
+    '体积': { '毫升': 0.001, '升': 1, '立方米': 1000, '加仑(美)': 3.785411784 },
+    '速度': { '米/秒': 1, '千米/小时': 0.277777778, '英里/小时': 0.44704, '节': 0.514444444 },
+    '数据': { '字节': 1, 'KB': 1024, 'MB': 1048576, 'GB': 1073741824, 'TB': 1099511627776 },
+    '时间': { '毫秒': 0.001, '秒': 1, '分钟': 60, '小时': 3600, '天': 86400, '周': 604800 },
+    '温度': { '摄氏度': 1, '华氏度': 1, '开尔文': 1 }
+  };
+  var uCat = $('uCat'), uFrom = $('uFrom'), uTo = $('uTo');
+  Object.keys(UNITS).forEach(function (k) {
+    var o = document.createElement('option'); o.value = k; o.textContent = k; uCat.appendChild(o);
+  });
+  function fillUnits() {
+    var keys = Object.keys(UNITS[uCat.value]);
+    uFrom.innerHTML = ''; uTo.innerHTML = '';
+    keys.forEach(function (k) {
+      var a = document.createElement('option'); a.value = k; a.textContent = k; uFrom.appendChild(a);
+      var b = document.createElement('option'); b.value = k; b.textContent = k; uTo.appendChild(b);
+    });
+    uFrom.value = keys[0];
+    uTo.value = keys[1] || keys[0];
+  }
+  function trimNum(n) {
+    if (!isFinite(n)) return '—';
+    return parseFloat(n.toPrecision(12)).toString();
+  }
+  function convert() {
+    var cat = uCat.value;
+    var v = parseFloat($('uVal').value);
+    if (isNaN(v)) { $('uOut').textContent = '请输入数字'; return; }
+    var out;
+    if (cat === '温度') {
+      var c;
+      if (uFrom.value === '摄氏度') c = v;
+      else if (uFrom.value === '华氏度') c = (v - 32) * 5 / 9;
+      else c = v - 273.15;
+      if (uTo.value === '摄氏度') out = c;
+      else if (uTo.value === '华氏度') out = c * 9 / 5 + 32;
+      else out = c + 273.15;
+    } else {
+      out = v * UNITS[cat][uFrom.value] / UNITS[cat][uTo.value];
+    }
+    $('uOut').innerHTML = '<div class="kv"><span>' + v + ' ' + uFrom.value +
+      '</span><b>' + trimNum(out) + ' ' + uTo.value + '</b></div>';
+  }
+  uCat.addEventListener('change', function () { fillUnits(); convert(); });
+  uFrom.addEventListener('change', convert);
+  uTo.addEventListener('change', convert);
+  $('uVal').addEventListener('input', convert);
+  fillUnits(); convert();
+
+  /* ---------- 文本 / JSON ---------- */
+  var area = $('txtArea'), txtOut = $('txtOut');
+  function setOut(s) { txtOut.textContent = s; }
+  document.querySelectorAll('#text .btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var act = b.dataset.act;
+      var t = area.value;
+      try {
+        if (act === 'stat') {
+          var chars = t.length;
+          var noSpace = t.replace(/\s/g, '').length;
+          var lines = t ? t.split(/\r?\n/).length : 0;
+          var words = t.trim() ? t.trim().split(/\s+/).length : 0;
+          var cjk = (t.match(/[\u4e00-\u9fa5]/g) || []).length;
+          var bytes = new TextEncoder().encode(t).length;
+          setOut('字符 ' + chars + ' · 不含空白 ' + noSpace + ' · 中文 ' + cjk + ' · 单词 ' + words + ' · 行 ' + lines + ' · UTF-8 字节 ' + bytes);
+          return;
+        }
+        if (act === 'upper') { area.value = t.toUpperCase(); setOut('已转大写'); return; }
+        if (act === 'lower') { area.value = t.toLowerCase(); setOut('已转小写'); return; }
+        if (act === 'blank') { area.value = t.split(/\r?\n/).filter(function (l) { return l.trim() !== ''; }).join('\n'); setOut('已去空行'); return; }
+        if (act === 'uniq') {
+          var seen = {}, out = [];
+          t.split(/\r?\n/).forEach(function (l) { if (!seen[l]) { seen[l] = 1; out.push(l); } });
+          area.value = out.join('\n'); setOut('已去重，' + out.length + ' 行'); return;
+        }
+        if (act === 'sort') { area.value = t.split(/\r?\n/).sort(function (a, b) { return a.localeCompare(b, 'zh'); }).join('\n'); setOut('已排序'); return; }
+        if (act === 'jsonpretty') { area.value = JSON.stringify(JSON.parse(t), null, 2); setOut('已美化'); return; }
+        if (act === 'jsonmin') { area.value = JSON.stringify(JSON.parse(t)); setOut('已压缩'); return; }
+        if (act === 'b64enc') { area.value = btoa(String.fromCharCode.apply(null, new TextEncoder().encode(t))); setOut('已编码'); return; }
+        if (act === 'b64dec') {
+          var bin = atob(t.replace(/\s/g, ''));
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          area.value = new TextDecoder().decode(bytes); setOut('已解码'); return;
+        }
+        if (act === 'urlenc') { area.value = encodeURIComponent(t); setOut('已编码'); return; }
+        if (act === 'urldec') { area.value = decodeURIComponent(t); setOut('已解码'); return; }
+        if (act === 'clear') { area.value = ''; setOut('已清空'); return; }
+      } catch (e) {
+        txtOut.innerHTML = '<span class="err">' + e.message + '</span>';
+      }
+    });
+  });
+
+  /* ---------- Markdown ---------- */
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/`([^`]+)`/g, function (_, c) { return '<code>' + c + '</code>'; });
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) { return '<img alt="' + alt + '" src="' + src + '" style="max-width:100%">'; });
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, t, u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>'; });
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
+    return s;
+  }
+  function md(src) {
+    var lines = src.replace(/\r\n?/g, '\n').split('\n');
+    var html = [], i = 0;
+    while (i < lines.length) {
+      var line = lines[i];
+      if (/^```/.test(line)) {
+        i++;
+        var buf = [];
+        while (i < lines.length && !/^```/.test(lines[i])) { buf.push(lines[i]); i++; }
+        i++;
+        html.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>');
+        continue;
+      }
+      var h = line.match(/^(#{1,6})\s+(.*)$/);
+      if (h) { var lv = h[1].length; html.push('<h' + lv + '>' + inline(h[2]) + '</h' + lv + '>'); i++; continue; }
+      if (/^\s*(---|\*\*\*|___)\s*$/.test(line)) { html.push('<hr>'); i++; continue; }
+      if (/^>\s?/.test(line)) {
+        var q = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) { q.push(lines[i].replace(/^>\s?/, '')); i++; }
+        html.push('<blockquote>' + inline(q.join(' ')) + '</blockquote>');
+        continue;
+      }
+      if (/^\s*[-*+]\s+/.test(line)) {
+        var items = [];
+        while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+          var indented = /^\s{2,}/.test(lines[i]);
+          var txt = lines[i].replace(/^\s*[-*+]\s+/, '');
+          items.push((indented ? '<li style="margin-left:18px">' : '<li>') + inline(txt) + '</li>');
+          i++;
+        }
+        html.push('<ul>' + items.join('') + '</ul>');
+        continue;
+      }
+      if (/^\s*\d+\.\s+/.test(line)) {
+        var oitems = [];
+        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) { oitems.push('<li>' + inline(lines[i].replace(/^\s*\d+\.\s+/, '')) + '</li>'); i++; }
+        html.push('<ol>' + oitems.join('') + '</ol>');
+        continue;
+      }
+      if (line.trim() === '') { i++; continue; }
+      var para = [];
+      while (i < lines.length && lines[i].trim() !== '' && !/^(#{1,6}\s|```|>|\s*[-*+]\s|\s*\d+\.\s)/.test(lines[i])) {
+        para.push(lines[i]); i++;
+      }
+      html.push('<p>' + inline(para.join(' ')) + '</p>');
+    }
+    return html.join('\n');
+  }
+  function renderMd() { $('mdOut').innerHTML = md($('mdIn').value); }
+  $('mdIn').addEventListener('input', renderMd);
+
+  /* ---------- 图片压缩 ---------- */
+  var curFile = null, curBlob = null, curName = 'compressed';
+  function handleFile(f) {
+    if (!f || !/^image\//.test(f.type)) { $('imgOut').innerHTML = '<span class="err">请选择图片文件</span>'; return; }
+    curFile = f; curBlob = null;
+    curName = f.name.replace(/\.[^.]+$/, '');
+    $('imgOut').textContent = '已选择 ' + f.name + ' · ' + kb(f.size) + '，点「压缩」开始';
+  }
+  function kb(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
+  $('drop').addEventListener('click', function () { $('file').click(); });
+  $('drop').addEventListener('dragover', function (e) { e.preventDefault(); $('drop').classList.add('over'); });
+  $('drop').addEventListener('dragleave', function () { $('drop').classList.remove('over'); });
+  $('drop').addEventListener('drop', function (e) {
+    e.preventDefault(); $('drop').classList.remove('over');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  $('file').addEventListener('change', function () { if (this.files[0]) handleFile(this.files[0]); });
+  $('imgQ').addEventListener('input', function () { $('imgQv').textContent = this.value; });
+
+  $('imgGo').addEventListener('click', function () {
+    if (!curFile) { $('imgOut').innerHTML = '<span class="err">先选一张图片</span>'; return; }
+    var img = new Image();
+    var url = URL.createObjectURL(curFile);
+    img.onload = function () {
+      var maxSide = parseInt($('imgMax').value, 10) || 0;
+      var w = img.naturalWidth, h = img.naturalHeight;
+      if (maxSide > 0 && Math.max(w, h) > maxSide) {
+        var k = maxSide / Math.max(w, h);
+        w = Math.round(w * k); h = Math.round(h * k);
+      }
+      var cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      var cx = cv.getContext('2d');
+      cx.imageSmoothingQuality = 'high';
+      cx.drawImage(img, 0, 0, w, h);
+      var fmt = $('imgFmt').value;
+      var q = fmt === 'image/png' ? undefined : parseFloat($('imgQ').value);
+      cv.toBlob(function (blob) {
+        URL.revokeObjectURL(url);
+        if (!blob) { $('imgOut').innerHTML = '<span class="err">压缩失败，浏览器不支持该格式</span>'; return; }
+        curBlob = blob;
+        var saved = curFile.size > 0 ? (100 - blob.size / curFile.size * 100) : 0;
+        $('imgOut').innerHTML =
+          '<div class="kv"><span>原始</span><b>' + kb(curFile.size) + ' · ' + img.naturalWidth + '×' + img.naturalHeight + '</b></div>' +
+          '<div class="kv"><span>输出</span><b>' + kb(blob.size) + ' · ' + w + '×' + h + '</b></div>' +
+          '<div class="kv"><span>变化</span><b>' + (saved >= 0 ? '减小 ' + saved.toFixed(1) + '%' : '增大 ' + (-saved).toFixed(1) + '%') + '</b></div>';
+        var ext = fmt === 'image/png' ? 'png' : (fmt === 'image/webp' ? 'webp' : 'jpg');
+        $('imgPrev').src = URL.createObjectURL(blob);
+        curName = curName + '-min.' + ext;
+      }, fmt, q);
+    };
+    img.onerror = function () { $('imgOut').innerHTML = '<span class="err">图片读取失败</span>'; URL.revokeObjectURL(url); };
+    img.src = url;
+  });
+  $('imgDl').addEventListener('click', function () {
+    if (!curBlob) { $('imgOut').innerHTML = '<span class="err">还没有压缩结果</span>'; return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(curBlob);
+    a.download = curName;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  });
+
+  /* ---------- 抽奖转盘 ---------- */
+  var wcv = $('wheelCv'), wctx = wcv.getContext('2d');
+  var angle = 0, spinning = false;
+  var COLORS = ['#ff6a3d', '#3a78ff', '#45c98a', '#c06bff', '#ffb03d', '#3ecfcf', '#ff5d8f', '#8b93a7'];
+  function wheelItems() {
+    return $('wIn').value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+  }
+  function drawWheel() {
+    var items = wheelItems();
+    var size = 360;
+    wcv.width = size; wcv.height = size;
+    var cx = size / 2, cy = size / 2, R = size / 2 - 6;
+    wctx.clearRect(0, 0, size, size);
+    if (!items.length) {
+      wctx.beginPath(); wctx.arc(cx, cy, R, 0, Math.PI * 2);
+      wctx.fillStyle = '#14171f'; wctx.fill();
+      wctx.fillStyle = '#8b93a7'; wctx.font = '14px sans-serif'; wctx.textAlign = 'center';
+      wctx.fillText('添加选项', cx, cy + 5);
+      return;
+    }
+    var seg = Math.PI * 2 / items.length;
+    for (var i = 0; i < items.length; i++) {
+      var a0 = angle + i * seg, a1 = a0 + seg;
+      wctx.beginPath(); wctx.moveTo(cx, cy); wctx.arc(cx, cy, R, a0, a1); wctx.closePath();
+      wctx.fillStyle = COLORS[i % COLORS.length];
+      wctx.fill();
+      wctx.strokeStyle = 'rgba(0,0,0,0.25)'; wctx.lineWidth = 1; wctx.stroke();
+      wctx.save();
+      wctx.translate(cx, cy); wctx.rotate(a0 + seg / 2);
+      wctx.textAlign = 'right'; wctx.fillStyle = '#10131a';
+      wctx.font = 'bold 13px "PingFang SC","Microsoft YaHei",sans-serif';
+      var label = items[i].length > 9 ? items[i].slice(0, 9) + '…' : items[i];
+      wctx.fillText(label, R - 12, 5);
+      wctx.restore();
+    }
+    // 中心圆
+    wctx.beginPath(); wctx.arc(cx, cy, 26, 0, Math.PI * 2);
+    wctx.fillStyle = '#0b0d12'; wctx.fill();
+    wctx.strokeStyle = 'rgba(255,255,255,0.15)'; wctx.stroke();
+    // 指针
+    wctx.beginPath();
+    wctx.moveTo(cx, cy - R - 2);
+    wctx.lineTo(cx - 9, cy - R - 20);
+    wctx.lineTo(cx + 9, cy - R - 20);
+    wctx.closePath();
+    wctx.fillStyle = '#ff6a3d'; wctx.fill();
+  }
+  $('wIn').addEventListener('input', drawWheel);
+  $('wSpin').addEventListener('click', function () {
+    if (spinning) return;
+    var items = wheelItems();
+    if (items.length < 2) { $('wOut').innerHTML = '<span class="err">至少两个选项</span>'; return; }
+    spinning = true;
+    $('wOut').textContent = '转动中…';
+    var seg = Math.PI * 2 / items.length;
+    var target = Math.floor(Math.random() * items.length);
+    // 指针在正上方，角度 0 对应 -90°
+    var current = ((-Math.PI / 2 - angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    var want = target * seg + seg / 2;
+    var delta = ((want - current) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    var total = delta + Math.PI * 2 * (5 + Math.floor(Math.random() * 3));
+    var start = angle, dur = 3800, t0 = performance.now();
+    function step(t) {
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 4);
+      angle = start + total * e;
+      drawWheel();
+      if (p < 1) { requestAnimationFrame(step); }
+      else {
+        spinning = false;
+        $('wOut').innerHTML = '结果：<b style="color:#ff6a3d">' + items[target] + '</b>';
+      }
+    }
+    requestAnimationFrame(step);
+  });
+
+  /* ---------- 初始化 ---------- */
+  show((location.hash || '').slice(1) || 'ts');
+  renderMd();
+  $('dtIn').value = (function () {
+    var d = new Date(), p = function (v) { return v < 10 ? '0' + v : v; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+  })();
+})();
+</script>
+</body>
+</html>
