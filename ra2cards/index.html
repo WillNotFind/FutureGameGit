@@ -125,6 +125,8 @@ body::before{
 .unit .badge.air{background:rgba(70,140,200,.92);top:3px;right:auto;left:3px}
 .unit .badge.aa{background:rgba(160,120,30,.92);top:3px;right:auto;left:3px}
 .unit .badge.veilb{background:rgba(90,180,230,.92)}
+.unit .badge.vet{background:linear-gradient(180deg,#ffd76a,#c8891a);color:#2a1d00;font-weight:700;
+  top:auto;bottom:29px;right:3px;box-shadow:0 0 8px rgba(255,200,80,.7)}
 
 .frontline{display:flex;align-items:center;gap:10px;justify-content:center;
   height:18px;color:#6d7558;font-size:10px;letter-spacing:6px}
@@ -243,6 +245,15 @@ body::before{
 .fac .pick{margin-top:8px;display:inline-block;font-size:11px;letter-spacing:3px;padding:4px 12px;
   border:1px solid var(--acc2);color:#fff;border-radius:3px;background:var(--acc)}
 
+.diffrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 6px;
+  font-size:11px;letter-spacing:2px;color:#8d947c}
+.dbtn{font:inherit;font-size:11px;letter-spacing:2px;padding:4px 14px;cursor:pointer;
+  background:rgba(20,26,18,.8);color:#b8bda6;border:1px solid rgba(160,170,130,.3);border-radius:3px}
+.dbtn:hover{border-color:#c8891a;color:#f0e0b0}
+.dbtn.on{background:linear-gradient(180deg,#c8891a,#8a5a10);color:#1a1200;border-color:#e0a85c;font-weight:700}
+.record{text-align:center;font-size:10.5px;letter-spacing:1px;color:#8d947c;margin-bottom:10px}
+.record b{color:#e0a85c}
+
 @media (max-width:760px){
   .brand h1{font-size:13px;letter-spacing:1px}
   .brand .sub{display:none}
@@ -332,7 +343,14 @@ const ART = {
   fortress:   B+'AX0IbshJWooYb5xYA7Lc0MbInyh',
   chronoshift:B+'HElRbFPIbo58LGxY9YacLJY1nIf',
   lightning:  B+'J8v7bgyXFoKDf6xVx88cej9gn2b',
-  chronoMiner:B+'F83PbSy1EoWOPlxRCNPcyY4jnId'
+  chronoMiner:B+'F83PbSy1EoWOPlxRCNPcyY4jnId',
+  /* v3 新增 */
+  dreadnought:B+'TE6cbA3RpoZvRWxVIFYcFn2KnGf',
+  radtroop:   B+'LwKfbwtGZo3bErxqwUOc0PconEd',
+  order:      B+'EcSNb9fpXo50AKxiKRHczcedn8b',
+  intruder:   B+'Jhpfb9X9FoAosDxBqJZcLHDan1e',
+  spy:        B+'E4Rubos94ob6dGx98NdcIkXjnJb',
+  airstrike:  B+'DrTQb47WQoKxRrxzseIcBfvsnN8'
 };
 
 /* =========================================================
@@ -371,6 +389,14 @@ const CARDS = {
   mind:{fac:'soviet',name:'心灵控制',en:'MIND CONTROL',cost:5,type:'spell',spell:'mind',target:'enemyUnit',
     art:ART.mind,kw:['战术'],desc:'夺取敌方一个单位，置于己方空战线。'},
 
+  /* ---------------- 苏军 · v3 ---------------- */
+  dreadnought:{fac:'soviet',name:'无畏舰',en:'DREADNOUGHT',cost:7,type:'unit',atk:7,hp:6,siege:true,armor:1,
+    art:ART.dreadnought,kw:['轰炸','装甲1'],desc:'轰炸：舰炮齐射，无视对位直击指挥中心。装甲1。'},
+  radtroop:{fac:'soviet',name:'辐射工兵',en:'RADIATION TROOPER',cost:3,type:'unit',atk:2,hp:3,deployBurst:1,
+    art:ART.radtroop,kw:['辐射'],desc:'辐射：部署时对敌方全部单位造成1点伤害。'},
+  order:{fac:'soviet',name:'动员令',en:'CONSCRIPT ORDER',cost:2,type:'spell',spell:'order',
+    art:ART.order,kw:['战术'],desc:'连夜集结：抽 2 张牌。'},
+
   /* ---------------- 盟军 ---------------- */
   gi:{fac:'allied',name:'美国大兵',en:'GI',cost:1,type:'unit',atk:1,hp:2,
     art:ART.gi,kw:[],desc:'沙袋一架，全城皆兵。'},
@@ -401,7 +427,15 @@ const CARDS = {
   chronoshift:{fac:'allied',name:'超时空传送',en:'CHRONO SHIFT',cost:4,type:'spell',spell:'chronoshift',
     art:ART.chronoshift,kw:['战术'],desc:'本回合结束后，己方所有单位立刻再攻击一轮。'},
   lightning:{fac:'allied',name:'闪电风暴',en:'LIGHTNING STORM',cost:8,type:'spell',spell:'lightning',
-    art:ART.lightning,kw:['超级武器'],desc:'超级武器：敌方全部单位受到3点伤害，指挥中心受6点。'}
+    art:ART.lightning,kw:['超级武器'],desc:'超级武器：敌方全部单位受到3点伤害，指挥中心受6点。'},
+
+  /* ---------------- 盟军 · v3 ---------------- */
+  intruder:{fac:'allied',name:'入侵者战机',en:'INTRUDER',cost:6,type:'unit',atk:5,hp:3,air:true,siege:true,
+    art:ART.intruder,kw:['空中','轰炸'],desc:'空中 + 轰炸：连防空都拦不住它把炸弹丢在基地头上。'},
+  spy:{fac:'allied',name:'间谍',en:'SPY',cost:2,type:'unit',atk:1,hp:2,veil:true,deployDraw:1,
+    art:ART.spy,kw:['隐匿'],desc:'隐匿：免疫第一次伤害。部署时顺手抽 1 张牌。'},
+  airstrike:{fac:'allied',name:'空袭',en:'AIR STRIKE',cost:3,type:'spell',spell:'strike',target:'enemyUnit',
+    art:ART.airstrike,kw:['战术'],desc:'指定敌方一个单位：受 4 点伤害，其指挥中心再受 1 点。'}
 };
 
 const DECKS = {
@@ -416,7 +450,8 @@ const DECKS = {
     'coil','coil',
     'v3','kirov','apoc','ivan',
     'curtain','curtain',
-    'nuke','mind'
+    'nuke','mind',
+    'dreadnought','radtroop','radtroop','order'
   ],
   allied:[
     'gi','gi','gi',
@@ -430,7 +465,8 @@ const DECKS = {
     'patriot','patriot',
     'prismTower','prismTower',
     'prismTank','chronoLeg','fortress',
-    'chronoshift','lightning'
+    'chronoshift','lightning',
+    'intruder','intruder','spy','airstrike'
   ]
 };
 
@@ -451,6 +487,26 @@ const opp = k => k === 'player' ? 'ai' : 'player';
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=rand(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 
 let AC = null, soundOn = true;
+
+/* ===== 难度 / 战绩 ===== */
+const DIFFS = {
+  easy:  {name:'简单', cap:2, mana:-1, smart:false},
+  normal:{name:'普通', cap:5, mana:0,  smart:true},
+  hard:  {name:'困难', cap:9, mana:1,  smart:true}
+};
+let DIFF = 'normal';
+const STATKEY = 'ra2card_stats';
+function loadStats(){
+  try{
+    const o = JSON.parse(localStorage.getItem(STATKEY));
+    return (o && typeof o.w === 'number') ? o : {w:0,l:0,streak:0,best:0};
+  }catch(e){ return {w:0,l:0,streak:0,best:0}; }
+}
+function saveStats(st){ try{ localStorage.setItem(STATKEY, JSON.stringify(st)); }catch(e){} }
+function recordHTML(){
+  const st = loadStats();
+  return `战绩 <b>${st.w}</b> 胜 <b>${st.l}</b> 负 · 最高连胜 <b>${st.best}</b>`;
+}
 function sfx(kind){
   if(!soundOn) return;
   try{
@@ -520,7 +576,7 @@ function newGame(pFac){
   S = {
     fac:{player:pFac, ai:aFac},
     sides:{ player:mkSide(pFac), ai:mkSide(aFac) },
-    turn:'player', round:0, busy:false, over:false,
+    turn:'player', round:0, busy:false, over:false, diff:DIFF,
     sel:null, targeting:null, fx:[], uid:0,
     stat:{ dmg:{player:0, ai:0}, kill:{player:0, ai:0} }
   };
@@ -551,6 +607,7 @@ function startTurn(k, first){
   s.maxMana = Math.min(10, s.maxMana + 1);
   const inc = Math.min(3, s.board.filter(Boolean).reduce((a,u)=>a+(u.income||0),0));
   s.mana = s.maxMana + inc;
+  if(k === 'ai' && S.diff && DIFFS[S.diff]) s.mana = Math.max(1, s.mana + DIFFS[S.diff].mana);
   s.board.forEach(u=>{ if(u){ u.canAttack = true; u.curtain = false; } });
   draw(k,1);
   if(k === 'player') S.round++;
@@ -567,7 +624,7 @@ function makeUnit(key){
     armor:c.armor||0, income:c.income||0, turret:c.turret||0,
     splash:!!c.splash, siege:!!c.siege, boom:!!c.boom,
     air:!!c.air, aa:!!c.aa, c4:!!c.c4, veil:!!c.veil,
-    canAttack:!!c.charge, curtain:false
+    canAttack:!!c.charge, curtain:false, vet:false
   };
 }
 
@@ -648,6 +705,16 @@ function playUnit(side, idx, lane){
   fx(side, lane, '部署', 'deploy');
   log(side, `部署 ${c.name}（战线 ${'ⅠⅡⅢ'[lane]}）`);
   sfx('deploy');
+  if(c.deployBurst){
+    for(let i=0;i<3;i++){ if(sd(opp(side)).board[i]) damageUnit(opp(side), i, c.deployBurst); }
+    cleanup(opp(side));
+    log(side, `${c.name} 释放辐射，敌军阵地被污染。`);
+    sfx('boom');
+  }
+  if(c.deployDraw){
+    draw(side, c.deployDraw);
+    log(side, `${c.name} 传回情报，又抽到 1 张牌。`);
+  }
   return true;
 }
 
@@ -676,7 +743,28 @@ function playSpell(side, idx, target){
     return true;
   }
 
+  if(c.spell === 'strike'){
+    if(!target) return false;
+    const t = sd(target.side).board[target.lane];
+    if(!t) return false;
+    s.mana -= c.cost; s.hand.splice(idx,1);
+    damageUnit(target.side, target.lane, 4);
+    damageBase(target.side, 1);
+    cleanup(target.side);
+    fx(target.side, target.lane, '空袭', 'dmg');
+    log(side, '空袭来袭：炸弹直接砸在敌军头上。');
+    sfx('boom'); flash('storm'); shakeScreen();
+    return true;
+  }
+
   s.mana -= c.cost; s.hand.splice(idx,1);
+
+  if(c.spell === 'order'){
+    draw(side, 2);
+    log(side, '动员令下达：预备队连夜开进，抽 2 张牌。');
+    sfx('spell');
+    return true;
+  }
 
   if(c.spell === 'curtain'){
     s.board.forEach(u=>{ if(u) u.curtain = true; });
@@ -737,6 +825,11 @@ async function combatWave(ak, dk){
           if(j>=0 && j<3 && D.board[j]) damageUnit(dk, j, Math.ceil(atk/2));
         });
       }
+      if(t && t.hp <= 0 && !u.vet){
+        u.vet = true; u.atk += 1; u.maxHp += 1; u.hp += 1;
+        fx(ak, i, '★ 老兵', 'deploy');
+        log(ak, `${CARDS[u.key].name} 击毁目标，晋升为老兵（+1/+1）。`);
+      }
       sfx('hit');
       render();
       await sleep(430);
@@ -782,19 +875,20 @@ function chooseAiAction(){
   const has = k => a.hand.includes(k);
   const at = k => a.hand.indexOf(k);
   const canPay = k => CARDS[k] && a.mana >= CARDS[k].cost;
+  const smart = !S.diff || !DIFFS[S.diff] || DIFFS[S.diff].smart;
 
   /* 超级武器 */
-  if(has('nuke') && canPay('nuke') && pUnits.length >= 2) return {kind:'spell', idx:at('nuke')};
-  if(has('lightning') && canPay('lightning') && (pUnits.length >= 2 || p.base <= 6))
+  if(smart && has('nuke') && canPay('nuke') && pUnits.length >= 2) return {kind:'spell', idx:at('nuke')};
+  if(smart && has('lightning') && canPay('lightning') && (pUnits.length >= 2 || p.base <= 6))
     return {kind:'spell', idx:at('lightning')};
   /* 心灵控制 */
-  if(has('mind') && canPay('mind') && empties.length){
+  if(smart && has('mind') && canPay('mind') && empties.length){
     const best = pUnits.slice().sort((x,y)=>y.u.atk-x.u.atk)[0];
     if(best && best.u.atk >= 4) return {kind:'spell', idx:at('mind'), target:{side:'player', lane:best.i}};
   }
   /* 增益 */
-  if(has('curtain') && canPay('curtain') && own >= 2) return {kind:'spell', idx:at('curtain')};
-  if(has('chronoshift') && canPay('chronoshift') && own >= 2) return {kind:'spell', idx:at('chronoshift')};
+  if(smart && has('curtain') && canPay('curtain') && own >= 2) return {kind:'spell', idx:at('curtain')};
+  if(smart && has('chronoshift') && canPay('chronoshift') && own >= 2) return {kind:'spell', idx:at('chronoshift')};
 
   if(!empties.length) return null;
   const playable = a.hand.map((k,i)=>({k,i,c:CARDS[k]}))
@@ -831,7 +925,8 @@ async function aiTurn(){
   await sleep(650);
 
   let guard = 0;
-  while(guard++ < 14){
+  const cap = (S.diff && DIFFS[S.diff]) ? DIFFS[S.diff].cap : 5;
+  while(guard++ < cap){
     const act = chooseAiAction();
     if(!act) break;
     if(act.kind === 'unit') playUnit('ai', act.idx, act.lane);
@@ -861,6 +956,10 @@ function checkOver(){
   const p = sd('player').base, a = sd('ai').base;
   if(p <= 0 || a <= 0){
     S.over = true; S.busy = true;
+    const st = loadStats();
+    if(p > 0){ st.w++; st.streak++; st.best = Math.max(st.best||0, st.streak); }
+    else { st.l++; st.streak = 0; }
+    saveStats(st);
     render();
     sfx(p > 0 ? 'win' : 'lose');
     setTimeout(()=> showResult(p > 0), 800);
@@ -871,18 +970,22 @@ function checkOver(){
 
 function showResult(win){
   const me = FACTION[S.fac.player], en = FACTION[S.fac.ai];
+  const vet = S.sides.player.board.filter(u=>u && u.vet).length;
+  const dn = (DIFFS[S.diff] || DIFFS.normal).name;
   $('#panel').className = 'panel';
   $('#panel').innerHTML = `
     <div class="result ${win?'win':'lose'}">${win?'胜 利':'失 败'}</div>
     <div class="en">${win?'MISSION ACCOMPLISHED':'COMMAND CENTER LOST'}</div>
     <p class="rules" style="text-align:center;margin-bottom:6px">
       ${win ? `${en.name} 的指挥中心被夷为平地。` : `${me.name} 的指挥中心化为废墟，全线崩溃。`}
+      <br><span style="color:#8d947c">难度：${dn}</span>
     </p>
     <div class="statsrow">
       <div>回合数<b>${S.round}</b></div>
       <div>我方输出<b>${S.stat.dmg.player}</b></div>
       <div>敌方输出<b>${S.stat.dmg.ai}</b></div>
       <div>击毁单位<b>${S.stat.kill.player}</b></div>
+      <div>存活老兵<b>${vet}</b></div>
     </div>
     <button id="againBtn">再 战 一 场</button>
     <button id="facBtn" class="ghost">换 阵 营</button>`;
@@ -945,13 +1048,14 @@ function boardHTML(k, fxList){
       const hpPct = Math.max(0, Math.round(u.hp / u.maxHp * 100));
       const tagAir = u.air ? '<div class="badge air">空中</div>'
         : (u.aa ? '<div class="badge aa">防空</div>' : (u.curtain ? '<div class="badge">铁幕</div>' : ''));
+      const tagVet = u.vet ? '<div class="badge vet">★ 老兵</div>' : '';
       html += `<div class="slot" data-slot-side="${k}" data-slot-lane="${i}">
         <div class="unit ${u.canAttack?'ready':''} ${u.curtain?'curtain':''} ${u.veil?'veil':''} ${targetable?'targetable':''}"
              title="${c.name}｜${c.desc}"
              data-unit-side="${k}" data-unit-lane="${i}">
           <div class="uart"><img src="${c.art}" alt=""></div>
           <div class="hpbar"><i class="${hpPct<=35?'low':''}" style="width:${hpPct}%"></i></div>
-          ${tagAir}
+          ${tagAir}${tagVet}
           <div class="uname">${c.name}</div>
           <div class="ustat"><span class="a">${atkOf(u)}</span><span class="h">${Math.max(0,u.hp)}</span></div>
         </div>${wave}${fxHere}</div>`;
@@ -1019,9 +1123,9 @@ function onHandClick(idx){
   if(s.mana < c.cost){ toast('资金不足'); return; }
 
   if(c.type === 'spell'){
-    if(c.spell === 'mind'){
+    if(c.spell === 'mind' || c.spell === 'strike'){
       if(!sd('ai').board.some(Boolean)){ toast('敌方战场没有单位'); return; }
-      if(![0,1,2].some(i=>!s.board[i])){ toast('己方战线已满'); return; }
+      if(c.spell === 'mind' && ![0,1,2].some(i=>!s.board[i])){ toast('己方战线已满'); return; }
       S.sel = {idx}; S.targeting = idx; render(); return;
     }
     S.sel = null; S.targeting = null;
@@ -1113,7 +1217,15 @@ function showFactionSelect(){
         </div>
       </div>
     </div>
+    <div class="diffrow">
+      <span>AI 难度</span>
+      ${Object.keys(DIFFS).map(k=>`<button class="dbtn ${k===DIFF?'on':''}" data-diff="${k}">${DIFFS[k].name}</button>`).join('')}
+    </div>
+    <div class="record">${recordHTML()}</div>
     <button id="randBtn" class="ghost">随 机 阵 营</button>`;
+  document.querySelectorAll('.dbtn').forEach(b=>{
+    b.onclick = ()=>{ DIFF = b.dataset.diff; showFactionSelect(); };
+  });
   document.querySelectorAll('.fac').forEach(el=>{
     el.onclick = ()=>{
       $('#overlay').classList.add('hide');
@@ -1140,8 +1252,11 @@ $('#rulesBtn').onclick = ()=>{
       <b>部署延迟</b>：新单位当回合不能打，下回合才开火（<span class="k">突袭</span> 除外）。<br>
       <b>空军</b>：<span class="k">空中</span>单位只能被 <span class="k">防空</span> 兵种拦下，地面部队只能看着它砸基地。<br>
       <b>其他关键词</b>：<span class="k">装甲</span>减伤 / <span class="k">轰炸</span>无视阻挡直击基地 / <span class="k">溅射</span>打相邻战线 / <span class="k">经济</span>每回合加资金 / <span class="k">炮塔</span>回合结束轰基地 / <span class="k">隐匿</span>免疫首次伤害 / <span class="k">C4</span>对基地双倍伤害。<br>
+      <b>老兵晋升</b>：单位打爆对位目标后晋升为 <span class="k">★ 老兵</span>，永久 +1/+1（每个单位只晋升一次）。<br>
+      <b>v3 新兵种</b>：苏军 <span class="k">无畏舰</span> 舰炮越线轰基地、<span class="k">辐射工兵</span> 部署即污染全线、<span class="k">动员令</span> 2 费抽 2；盟军 <span class="k">入侵者战机</span> 连防空都拦不住的轰炸、<span class="k">间谍</span> 隐匿且部署抽牌、<span class="k">空袭</span> 精确点掉一个单位。<br>
+      <b>难度</b>：简单（AI 每回合最多出 2 张、资金 -1、不会用大招）/ 普通（最多 5 张）/ 困难（资金 +1、最多 9 张）。<br>
       <b>超级武器</b>：苏军 <span class="k">核弹攻击</span>、盟军 <span class="k">闪电风暴</span>，8 费清场。<br>
-      <b>操作</b>：点手牌 → 点亮起的战线格子；空格结束回合，Esc 取消。
+      <b>操作</b>：点手牌 → 点亮起的战线格子；空格结束回合，Esc 取消。战绩自动存在本机浏览器。
     </p>
     <button id="rulesClose">返 回 战 场</button>`;
   $('#overlay').classList.remove('hide');
